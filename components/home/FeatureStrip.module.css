@@ -1,0 +1,94 @@
+﻿/* ===== Home « Comment ça se passe » steps (components/home/FeatureStrip) ===== */
+/* Component-scoped CSS module (decision C0, 2026-12-12): home section CSS lives co-located next
+   to its component, zero engine files modified. Colors and fonts come from styles/tokens.css; the
+   engine styles/home/feature-strip.css still ships the Axons demo selectors but this component no
+   longer uses them (orphaned, left untouched). mockups/home.png shows no dedicated steps strip on
+   the home page, so the strip follows the page's design language: the mockup's framed serif
+   heading (two fine oak rules, as the Réalisations heading) and hairline surfaces elsewhere. */
+
+/* Section wrapper: the engine .featurestrip class is dead now, so the module owns the padding.
+   Horizontal inset matches the engine .container padding-inline (20px) used by Hero. */
+.section {
+    padding: clamp(48px, 8vw, 88px) 20px;
+}
+
+/* Mockup heading language: dark-green serif title framed by two fine oak rules, mirroring the
+   Réalisations heading in LatestArticles.module.css. The h2 is display:flex, so ::before/::after
+   become the two rules as flex items on either side of the text. */
+.heading {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-width: 1120px;
+    margin: 0 auto 36px;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 600;
+    color: var(--accent-2-text);
+}
+.heading::before,
+.heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--accent-1);
+}
+
+/* The 4 numbered steps: four columns on desktop, collapsing to two then one (same breakpoints as
+   the Réalisations grid in LatestArticles.module.css). The ol numbers are rendered as text spans
+   in the component, so the list marker is removed. */
+.list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 1120px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+@media (max-width: 900px) {
+    .list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 560px) {
+    .list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Step: plain column (no card surface here — the numbered progression is the visual cue). */
+.step {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* Large serif numeral in oak: the numbered progression is the visual cue (no per-step icon). */
+.num {
+    font-family: var(--font-serif);
+    font-size: 2.6rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent-1);
+}
+
+/* Step title, serif like the tile titles of ValueProps.module.css. */
+.stepTitle {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text-1);
+    overflow-wrap: anywhere;
+}
+
+/* Step description. */
+.stepDesc {
+    margin: 0;
+    color: var(--text-2);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}

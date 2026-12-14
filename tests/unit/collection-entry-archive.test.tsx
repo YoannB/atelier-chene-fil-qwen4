@@ -4,6 +4,7 @@
 // fixture handed to the real page factory and feed (the content source is mocked): nothing is
 // added to the site. The status rules are covered by tests/unit/articles-status.test.ts, the badge
 // mapping by tests/unit/entry-badges.test.tsx.
+import { ARTICLES_ENABLED } from "@/constants/site";
 import type { ArticleEntry, ListedArticle } from "@/lib/articles/parse";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -78,7 +79,9 @@ async function renderEntry(archived: boolean) {
     return renderToStaticMarkup(await Page({ params: Promise.resolve({ locale: "fr", slug: "ancienne-entree" }) }));
 }
 
-describe("an archived entry", () => {
+// ARTICLES_ENABLED = false disables the demo collection, so the real "articles" entry page hits
+// notFound(): this describe skips itself, as tests/e2e/a11y.spec.ts does.
+describe.skipIf(!ARTICLES_ENABLED)("an archived entry", () => {
     beforeEach(() => {
         source.entry = undefined;
     });

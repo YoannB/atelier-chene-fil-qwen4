@@ -1,6 +1,9 @@
 {
     "nav": {
         "home": "Home",
+        "projects": "Projects",
+        "craft": "Craftsmanship",
+        "appointment": "Appointment",
         "articles": "Articles",
         "sitemap": "Sitemap",
         "legal": "Legal notice",
@@ -16,7 +19,9 @@
         "badge": "Your AI assistant, ready in one click",
         "titleLead": "The Next.js boilerplate for your",
         "rotating": ["AI agents", "SEO sites", "Next.js apps", "OpenRouter demos"],
-        "subtitle": "A modern, fast and SEO foundation to easily build web apps with AI. Ready-to-use components, multilingual, deployable on Netlify.",
+        "title": "Wood, made to measure",
+        "subtitle": "Artisanal craftsmanship for unique and sustainable projects.",
+        "cta": "Book an appointment",
         "ctaDemo": "See the demo",
         "ctaPlan": "Sitemap",
         "scrollCue": "Scroll down",
@@ -100,17 +105,6 @@
     "seo": {
         "title": "Guides & tutorials",
         "videoCaption": "Learn to build modern apps with Next.js 16",
-        "articlesTitle": "Why choose {site}?",
-        "why": [
-            "An ultra-performant Next.js 16 foundation",
-            "Optimized and multilingual SEO (6 languages)",
-            "Reusable UI components (Material UI)",
-            "Simple AI integration (OpenRouter)",
-            "One-click deploy on Netlify"
-        ],
-        "ctaTitle": "Ready to start?",
-        "ctaText": "Explore the components and test the AI now to see what you can build!",
-        "ctaButton": "Test the AI",
         "a1": {
             "title": "Next.js 16: the complete tutorial (2026)",
             "summary": "Learn how to build a full-stack app with Next.js 16 in 13 concrete steps: App Router, RSC, Server Actions, Turbopack, PPR, Prisma, Auth.js and deployment.",
@@ -130,18 +124,7 @@
             "duration": "10 min"
         }
     },
-    "features": {
-        "multilang": "Multilingual",
-        "multilangSub": "FR, EN, ES, DE, IT, PT",
-        "theme": "Light / dark mode",
-        "themeSub": "According to your system",
-        "cookies": "Cookies",
-        "cookiesSub": "Consent management",
-        "storage": "Local storage",
-        "storageSub": "Your data stays local",
-        "security": "Secured",
-        "securitySub": "Anti-bot protection"
-    },
+    "features": {},
     "faq": {
         "title": "Frequently asked questions",
         "items": [
@@ -168,7 +151,7 @@
         ]
     },
     "footer": {
-        "tagline": "Your base for modern AI apps",
+        "tagline": "Demonstration site — fictional business. Atelier Chêne & Fil, 7 Rue des Menuisiers, 44000 Nantes. Open Tuesday to Saturday, 8:30 a.m.–6 p.m. Tel. 02 00 00 00 00 — contact@example.com",
         "rights": "© {year} {site}. All rights reserved.",
         "builtWith": "Built with Next.js, Material UI, next-intl and OpenRouter"
     },
@@ -207,7 +190,9 @@
         "close": "Close",
         "newTab": "(new tab)",
         "skipToContent": "Skip to content",
-        "notifications": "Notifications"
+        "notifications": "Notifications",
+        "demoNotice": "Demonstration site — fictional business",
+        "soon": "Soon"
     },
     "pages": {
         "sitemap": {
@@ -221,7 +206,7 @@
                 {
                     "heading": "Site publisher",
                     "body": [
-                        "This website is published by {editorName}, a sole trader operating under the trade name {tradeName}, registered under SIREN number {siren} (APE code {apeCode} - Computer programming), listed in the national register of enterprises, with registered office {addressKind, select, city {in {address}} other {at {address}}}. Sole proprietorship without share capital; activity declared on {declaredDate}.",
+                        "This website is published by {editorName}, a sole trader operating under the trade name {tradeName}, registered under SIREN number {siren} (APE code {apeCode} - Wooden framework manufacturing), listed in the national register of enterprises, with registered office {addressKind, select, city {in {address}} other {at {address}}}. Activity declared on {declaredDate}.",
                         "Publication director: {publicationDirector}. Contact: {contactEmail}."
                     ]
                 },
@@ -268,7 +253,7 @@
                 {
                     "heading": "Data controller",
                     "body": [
-                        "The data controller is {editorName}, a sole trader operating under the trade name {tradeName}, registered under SIREN number {siren} (APE code {apeCode} - Computer programming), listed in the national register of enterprises, with registered office {addressKind, select, city {in {address}} other {at {address}}}.",
+                        "The data controller is {editorName}, a sole trader operating under the trade name {tradeName}, registered under SIREN number {siren} (APE code {apeCode} - Wooden framework manufacturing), listed in the national register of enterprises, with registered office {addressKind, select, city {in {address}} other {at {address}}}.",
                         "Contact: {contactEmail}. For any question regarding data protection, you may use this e-mail address."
                     ]
                 },
@@ -473,16 +458,139 @@
             "publishedOn": "Published on {date}",
             "onlyIn": "Only available in {language}",
             "empty": "No articles yet."
+        },
+        "projects": {
+            "title": "Our work",
+            "intro": "Solid-wood pieces made to measure in our workshop: stairs, kitchens, storage, doors, furniture and outdoor spaces.",
+            "empty": "No projects yet.",
+            "viewAll": "All our work",
+            "latest": "Latest work",
+            "publishedOn": "Published on {date}",
+            "categories": {
+                "all": "All",
+                "nav": "Filter by category",
+                "stairs": "Stairs",
+                "kitchen": "Kitchens",
+                "storage": "Storage",
+                "door": "Doors",
+                "furniture": "Furniture",
+                "outdoor": "Outdoor"
+            },
+            "detail": {
+                "category": "Category",
+                "date": "Date",
+                "city": "City",
+                "wood": "Wood species",
+                "duration": "Duration",
+                "prev": "Newer project",
+                "next": "Older project",
+                "similar": "A similar project?"
+            },
+            "gallery": {
+                "previous": "Previous photo",
+                "next": "Next photo",
+                "close": "Close",
+                "counter": "{current} / {total}"
+            }
+        },
+        "craft": {
+            "title": "Craftsmanship",
+            "intro": "Artisan joinery in Nantes: our materials, our method and our service area, from the first conversation to installation.",
+            "sections": [
+                {
+                    "heading": "The workshop",
+                    "body": [
+                        "Atelier Chêne & Fil is an artisan joinery in Nantes. We receive the timber here, mark out every piece and assemble it by hand.",
+                        "We work in small runs, as closely as possible to what you want, and we love simple, lasting craft."
+                    ]
+                },
+                {
+                    "heading": "The materials",
+                    "body": [
+                        "We work with four solid-wood species: oak, ash, walnut and Douglas fir. Oak and ash frame stairs, kitchens and furniture; walnut brings deep tones; Douglas fir suits outdoor use.",
+                        "We favour locally sourced, certified timber, chosen for the stability of your pieces."
+                    ]
+                },
+                {
+                    "heading": "The method",
+                    "body": [
+                        "Every project follows four steps:",
+                        {
+                            "list": [
+                                "The appointment request: a call or an email is enough; we reply within two working days.",
+                                "The visit and measurements: we come on site to take measurements and listen to your ideas.",
+                                "The detailed quote: you receive a clear, itemised proposal, with no obligation.",
+                                "The build and installation: we work in our workshop, then install the piece at your home, on schedule."
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "heading": "The area",
+                    "body": [
+                        "We work across all of Loire-Atlantique and Vendée (44/85), from our workshop in Nantes.",
+                        "Beyond this area, contact us: we review every project."
+                    ]
+                }
+            ]
+        },
+        "appointment": {
+            "title": "Book an appointment",
+            "intro": "Describe your wood project: we reply within two working days, at the workshop or on site, in Loire-Atlantique and Vendée (44/85).",
+            "form": {
+                "name": "Name",
+                "email": "Email",
+                "phone": "Phone",
+                "postalCode": "Postal code",
+                "projectType": "Project type",
+                "projectTypePlaceholder": "Select a type",
+                "date": "Preferred date",
+                "slot": "Time slot",
+                "message": "Message",
+                "messagePlaceholder": "Describe your project: wood, dimensions, location, timeline...",
+                "consent": "I agree that my data is used to answer my request.",
+                "submit": "Send request",
+                "formLevelError": "Too many requests have been sent recently. Please try again a little later.",
+                "charCounter": "{count} / {max} characters",
+                "confirmationTitle": "Your request summary",
+                "reference": "Reference",
+                "demoNotice": "Demo: no request was sent.",
+                "projectTypeOptions": {
+                    "escalier": "Staircase",
+                    "cuisine": "Kitchen",
+                    "rangement-bibliotheque": "Storage or bookshelf",
+                    "porte": "Door",
+                    "mobilier": "Furniture",
+                    "exterieur-terrasse": "Outdoor or decking",
+                    "autre": "Other"
+                },
+                "slotOptions": {
+                    "matin": "Morning",
+                    "apres-midi": "Afternoon"
+                },
+                "errorMessages": {
+                    "required": "This field is required.",
+                    "invalid": "This value is not valid.",
+                    "too_short": "This value is too short.",
+                    "too_long": "This value is too long.",
+                    "out_of_range": "Choose a date between 3 and 90 days from today.",
+                    "wrong_day": "The workshop is closed on Sunday and Monday: choose a date from Tuesday to Saturday."
+                },
+                "warningMessages": {
+                    "outside_service_area": "This postal code is outside our service area (Loire-Atlantique and Vendée, 44/85). We still review every project."
+                }
+            }
         }
     },
     "notFound": {
         "text": "We searched the entire multiverse: this page exists in no known reality.",
-        "home": "Back to home"
+        "home": "Back to home",
+        "projects": "View our work"
     },
     "meta": {
         "home": {
-            "title": "Axons - the Next.js boilerplate for your AI agents",
-            "description": "A modern, fast, SEO-ready Next.js 16 foundation for multilingual AI web apps, deployable on Netlify."
+            "title": "Atelier Chêne & Fil — Custom joinery in Nantes",
+            "description": "Custom solid-oak joinery in Nantes: one-of-a-kind pieces, handmade and installed. Sustainable craftsmanship for your projects. Book an appointment."
         }
     },
     "entryStatus": {
@@ -508,5 +616,36 @@
         "show": "Show comments",
         "always": "Always show comments",
         "loading": "Loading comments..."
+    },
+    "valueProps": {
+        "matieres": {
+            "title": "Materials",
+            "line1": "Solid wood and local species: oak, ash, walnut, Douglas fir.",
+            "line2": "One-of-a-kind pieces, assembled with care in our Nantes workshop.",
+            "link": "Learn more"
+        },
+        "methode": {
+            "title": "Method",
+            "line1": "Four clear steps, from the first exchange to installation at your home.",
+            "line2": "A detailed quote before every project, no surprises.",
+            "link": "Learn more"
+        },
+        "proximite": {
+            "title": "Proximity",
+            "line1": "Based in Nantes, we work across Loire-Atlantique and Vendée (44/85).",
+            "line2": "Workshop open Tuesday to Saturday, visits by appointment.",
+            "link": "Learn more"
+        }
+    },
+    "process": {
+        "title": "How it works",
+        "step1Title": "Appointment request",
+        "step1Desc": "A call or an email is enough; we reply within two working days.",
+        "step2Title": "Visit and measurements",
+        "step2Desc": "We come on site to take measurements and listen to your ideas.",
+        "step3Title": "Detailed quote",
+        "step3Desc": "You receive a clear, itemised quote, with no obligation.",
+        "step4Title": "Crafting and installation",
+        "step4Desc": "We build in our workshop, then install at your home, on schedule."
     }
 }

@@ -34,7 +34,8 @@ const idsOf = (markup: string) => [...markup.matchAll(/\sid="([^"]+)"/g)].map((m
 describe("Logo", () => {
     it("names the logo after the site and takes its size", () => {
         const html = renderToStaticMarkup(<Logo size={30} />);
-        expect(html).toContain(`aria-label="${SITE_NAME}"`);
+        // React escapes "&" in the serialized attribute, so the raw SITE_NAME never appears as-is.
+        expect(html).toContain(`aria-label="${SITE_NAME.replace(/&/g, "&amp;")}"`);
         expect(html).toContain('role="img"');
         expect(html).toContain('width="30"');
         expect(html).toContain('height="30"');

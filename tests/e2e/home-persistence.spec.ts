@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { CONSENT_REQUIRED } from "../../constants/site";
 import { acceptCookiesButton, cookieBanner, themeToggle } from "./support/home";
 
 test.describe("Home — client persistence", () => {
     test("cookie consent persists after reload", async ({ page }) => {
+        test.skip(!CONSENT_REQUIRED, "no consent-requiring tracker (CONSENT_REQUIRED = false): no cookie banner");
         await page.goto("/");
 
         const banner = cookieBanner(page);

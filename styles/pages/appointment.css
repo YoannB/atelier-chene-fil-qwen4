@@ -1,0 +1,177 @@
+/* /appointment — the site's only native (non-MUI) form.
+ * AppointmentForm.tsx and AppointmentConfirmation.tsx render no classes: every rule is
+ * scoped under `.static-page__body` (the form, and the confirmation <section> that
+ * replaces it on success, are direct children of it — see components/content/StaticPage.tsx).
+ * Ownership map: docs/styles.md. Tokens only — no hard-coded colors.
+ * Focus rings for every control come free from styles/a11y.css (:focus-visible). */
+
+/* ---------------------------------------------------------- form layout */
+
+/* Form root: single-column grid, one gap between every field block. */
+.static-page__body > form {
+    display: grid;
+    gap: 16px;
+}
+
+/* Field wrapper: the unclassed <div> around each label + control + error <p>.
+   `:has(> label)` isolates them from the form's other direct children (the
+   error-summary div and the honeypot — neither has a label child).
+   Mirrors `.fld` in styles/home/showcase.css. */
+.static-page__body form > div:has(> label) {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+/* Labels and the time-slot <legend> share the `.fld > label` convention. */
+.static-page__body form label,
+.static-page__body form legend {
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+/* Native text controls: inputs, select, textarea. Checkboxes and radios are
+   excluded — they get `accent-color` instead of a box treatment. */
+.static-page__body form input:not([type="checkbox"]):not([type="radio"]),
+.static-page__body form select,
+.static-page__body form textarea {
+    width: 100%;
+    resize: vertical;
+    background: var(--bg-0);
+    color: var(--text-1);
+    border: 1px solid var(--border-2);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font: inherit;
+    transition: border-color 0.25s ease;
+}
+
+/* Hover tint mirrors `.card:hover` in styles/layout/containers.css. */
+.static-page__body form input:not([type="checkbox"]):not([type="radio"]):hover,
+.static-page__body form select:hover,
+.static-page__body form textarea:hover {
+    border-color: color-mix(in oklab, var(--accent-1) 45%, var(--border-2));
+}
+
+/* Checkbox / radio: native controls tinted with the theme accent. */
+.static-page__body form input[type="checkbox"],
+.static-page__body form input[type="radio"] {
+    accent-color: var(--accent-2);
+}
+
+/* Consent row: checkbox + label inline, error <p> wraps to its own line. */
+.static-page__body form > div:has(> input[type="checkbox"]) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.static-page__body form > div:has(> input[type="checkbox"]) > p {
+    flex-basis: 100%;
+}
+
+/* Time-slot fieldset: reset to bare (its <legend> is styled above like every
+   other label); each radio sits in its own <div> → one inline row each. */
+.static-page__body form > fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+.static-page__body form > fieldset > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.static-page__body form > fieldset > div + div {
+    margin-top: 6px;
+}
+
+/* Submit button: --accent-2 fill with --bg-0 text — the only pairing that keeps
+   AA contrast in BOTH themes (--btn-fg on --accent-2 fails in light mode; see
+   components/ui/material/Button.tsx gradient for the MUI equivalent). */
+.static-page__body form > button[type="submit"] {
+    justify-self: start;
+    background: var(--accent-2);
+    color: var(--bg-0);
+    border: 0;
+    border-radius: var(--radius-sm);
+    padding: 10px 20px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.25s ease;
+}
+.static-page__body form > button[type="submit"]:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+.static-page__body form > button[type="submit"]:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ------------------------------------------------------- error feedback */
+
+/* Error summary (role="alert", focus-managed): danger tint, list reset. */
+.static-page__body #appointment-error-summary {
+    background: color-mix(in oklab, var(--danger) 8%, transparent);
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+}
+.static-page__body #appointment-error-summary ul {
+    margin: 0;
+}
+
+/* Field-level error / warning <p> (ids end in `-error` / `-warning`; the
+   form-level error id ends in `-error` too, so it inherits the danger color).
+   Empty ones are hidden so they add no vertical space. */
+.static-page__body form p[id$="-error"] {
+    color: var(--danger);
+}
+.static-page__body form p[id$="-warning"] {
+    color: var(--warn);
+}
+.static-page__body form p[id$="-error"]:empty,
+.static-page__body form p[id$="-warning"]:empty {
+    display: none;
+}
+
+/* Character counter: muted, tabular digits; turns danger when below the minimum. */
+.static-page__body #appointment-message-count {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+.static-page__body #appointment-message-count[data-below-min] {
+    color: var(--danger);
+}
+
+/* ---------------------------------------------------------- confirmation */
+
+/* The confirmation <section> replaces the form on success (classless, direct
+   child of .static-page__body). Its <dl> rows are <div><dt><dd>: `display:
+   contents` lifts them into a two-column grid (label / value). Scoped with
+   `> section` so the projects page's unclassed <dl class="realisation-meta">
+   (inside an <article>) is never touched. */
+.static-page__body > section > dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 16px;
+}
+.static-page__body > section > dl > div {
+    display: contents;
+}
+.static-page__body > section > dl dt {
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+.static-page__body > section > dl dd {
+    margin: 0; /* UA default margin-inline-start: 40px would break the grid */
+}
+.static-page__body > section > dl dd code {
+    font-family: var(--font-mono);
+    background: var(--surface-2);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+}

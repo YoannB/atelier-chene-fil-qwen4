@@ -49,6 +49,12 @@
     color: var(--text-1);
     border-color: var(--accent-1);
 }
+/* Menu harmonization (decision 2026-12-14, phase 3 point 3): the mockup ./mockups/home.png shows every
+   header menu link with a single uniform treatment (same family, size and weight, underlined); it contains
+   no differentiated CTA. All `.site-nav__link` entries — « Rendez-vous » included — therefore share the
+   identical font treatment; the former `:last-of-type` override (serif / 1.05rem / 700 / accent colour)
+   was removed to match the mockup. The engine gap (Header.tsx exposes no CTA hook) stays recorded in
+   ./specs/upstream.md for the record. */
 .site-header__tools {
     display: flex;
     align-items: center;

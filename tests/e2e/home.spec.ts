@@ -1,26 +1,14 @@
 import { expect, test } from "@playwright/test";
-import { acceptCookiesButton, cookieBanner, languageButton, languageOption, themeToggle } from "./support/home";
+import { languageButton, languageOption, themeToggle } from "./support/home";
 import { lpRe } from "./support/locale-path";
 
 test.describe("Home — structural smoke", () => {
-    test("shows the hero, the component library, the SEO section and the FAQ", async ({ page }) => {
+    test("shows the hero and the appointment section", async ({ page }) => {
         await page.goto("/");
 
         await expect(page.locator("h1")).toBeVisible();
-        await expect(page.locator("#showcase")).toBeVisible();
-        await expect(page.locator("#seo")).toBeVisible();
-        await expect(page.locator("#faq")).toBeVisible();
-    });
-
-    test("the cookie banner appears then hides after acceptance", async ({ page }) => {
-        await page.goto("/");
-
-        const banner = cookieBanner(page);
-        await expect(banner).toBeVisible();
-
-        await acceptCookiesButton(page).click();
-
-        await expect(banner).toBeHidden();
+        // The hero CTA is a real <a> (Button link mode) pointing at the appointment page.
+        await expect(page.getByRole("link", { name: /prendre rendez-vous|book an appointment/i })).toBeVisible();
     });
 
     test("FR ↔ EN language switch keeps the current page", async ({ page }) => {

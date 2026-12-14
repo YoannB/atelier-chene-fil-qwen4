@@ -39,9 +39,9 @@ jobs:
             # server-contract specs stop at validation or talk to the FAKE OpenRouter that
             # playwright.config.ts starts and wires with OPENROUTER_BASE_URL).
             OPENROUTER_API_KEY: "ci-placeholder-never-sent"
-            # A consent-requiring tracker must be configured for the cookie banner (and its
-            # E2E) to exist; ads mirror the local .env.local used to write the specs.
-            NEXT_PUBLIC_ADS_ENABLED: "true"
+            # No advertising on this site (human decision 2026-12-14): no consent-required
+            # tracker, therefore no cookie banner. Same value as the local .env.local.
+            NEXT_PUBLIC_ADS_ENABLED: "false"
             # FAKE Disqus shortname: turns the demo comments on so tests/e2e/comments.spec.ts
             # runs. Every request to Disqus is intercepted and aborted by the specs.
             NEXT_PUBLIC_DISQUS_SHORTNAME: "e2e-fake"
@@ -50,6 +50,8 @@ jobs:
             # Consequence: the server quota is NOT enforced here (no `quota` field in replies);
             # the refund is proven by the quota unit tests and by the E2E under `next dev`.
             AI_QUOTA_FAIL_MODE: "open"
+            # NEXT_PUBLIC_LOCALES / NEXT_PUBLIC_DEFAULT_LOCALE are NOT set here on purpose:
+            # they live on the Build / E2E / Storybook steps only (see the Build step).
         steps:
             - uses: actions/checkout@v7
 
@@ -74,6 +76,13 @@ jobs:
               run: npm run test
 
             - name: Build
+              env:
+                  # Served-locale settings (same values as the local .env.local: fr,en, default fr),
+                  # step-level ON PURPOSE: the Unit tests step must NOT see them. A job-level
+                  # NEXT_PUBLIC_LOCALES would fail tests/unit/locales.test.ts (it asserts LOCALES
+                  # equals every supported language when the variable is unset). Inlined by next build.
+                  NEXT_PUBLIC_LOCALES: "fr,en"
+                  NEXT_PUBLIC_DEFAULT_LOCALE: "fr"
               run: npm run build
 
             # Browser binaries cached per Playwright version; the system libraries are
@@ -98,14 +107,26 @@ jobs:
               run: npx playwright install-deps chromium
 
             - name: E2E tests (chromium, pull request)
+              env:
+                  # Step-level served locales, see the Build step (Unit tests must NOT see them).
+                  NEXT_PUBLIC_LOCALES: "fr,en"
+                  NEXT_PUBLIC_DEFAULT_LOCALE: "fr"
               if: ${{ github.event_name == 'pull_request' }}
               run: npm run test:e2e -- --project=chromium
 
             - name: E2E tests (all projects, nightly / manual)
+              env:
+                  # Step-level served locales, see the Build step (Unit tests must NOT see them).
+                  NEXT_PUBLIC_LOCALES: "fr,en"
+                  NEXT_PUBLIC_DEFAULT_LOCALE: "fr"
               if: ${{ github.event_name != 'pull_request' }}
               run: npm run test:e2e
 
             - name: Storybook build
+              env:
+                  # Step-level served locales, see the Build step (Unit tests must NOT see them).
+                  NEXT_PUBLIC_LOCALES: "fr,en"
+                  NEXT_PUBLIC_DEFAULT_LOCALE: "fr"
               run: npm run storybook:build
 
             - name: Audit (informatif)

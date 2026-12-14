@@ -1,0 +1,94 @@
+/* ===== Gallery lightbox (components/realisations/GalleryLightbox) ===== */
+/* Component-scoped CSS module: the first one in the repo. Every other style lives in styles/**
+   (imported by the app/globals.css manifest); this file stays next to its component because the
+   identity table of README.md §2 does not list styles/pages/** as a rewrite target and the
+   "never modify an engine file" rule forbids touching app/globals.css from here. */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.thumb {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+.thumb img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.thumb:focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: -2px;
+}
+
+.dialog {
+    max-width: min(92vw, 1100px);
+    max-height: 92dvh;
+    padding: 16px;
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-lg);
+    background: var(--bg-1);
+    color: var(--text-1);
+    box-shadow: var(--shadow-2);
+}
+
+/* Warm near-black scrim: no token exists for it (--bg-0 is cream in light mode, the overlay would
+   disappear). Fixed value, both themes. */
+.dialog::backdrop {
+    background: rgb(12 10 8 / 0.72);
+}
+
+.stage {
+    display: block;
+    max-width: 100%;
+    max-height: 72dvh;
+    width: auto;
+    height: auto;
+    margin-inline: auto;
+}
+
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.counter {
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+}
+
+.control {
+    border: 1px solid var(--border-2);
+    background: var(--surface-1);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+}
+
+.control:hover {
+    background: var(--surface-2);
+    border-color: var(--accent-1);
+}
+
+.control:focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: -2px;
+}

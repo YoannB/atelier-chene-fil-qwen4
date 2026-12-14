@@ -27,11 +27,14 @@ import { normalizeSiteUrl } from "../lib/site-url";
 // messages/<locale>.json, the colour tokens in styles/tokens.css, the favicon in app/icon.svg and
 // the logo drawing in components/ui/Logo.tsx.
 
-export const SITE_NAME = "Axons";
-/** Root metadata fallbacks (pages set their own localized title/description). */
-export const DEFAULT_TITLE = "Axons - Next.js AI/SEO boilerplate";
-export const DEFAULT_DESCRIPTION = "Next.js 16 boilerplate for SEO and AI (OpenRouter), deployable on Netlify.";
-export const GITHUB_URL = "https://github.com/YoannB/axons";
+export const SITE_NAME = "Atelier Chêne & Fil";
+/** Root metadata fallbacks (pages set their own localized title/description): FR-first, demo stated. */
+export const DEFAULT_TITLE = "Atelier Chêne & Fil — Menuiserie sur mesure (site de démonstration)";
+export const DEFAULT_DESCRIPTION =
+    "Menuiserie sur mesure en chêne massif à Nantes : un savoir-faire artisanal pour des projets uniques et durables. Site de démonstration — entreprise fictive.";
+// The site's own repository does not exist yet: no GitHub link ships (spec 01 §1). Never link the Axons
+// repo as the site's own; when the site repo appears, point GITHUB_URL at it and enable the link.
+export const GITHUB_URL = "";
 // Never ends with "/" (lib/site-url.ts): consumers append paths to it.
 export const SITE_URL: string = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 export const AI_DAILY_LIMIT = Number(process.env.NEXT_PUBLIC_AI_DAILY_LIMIT ?? 0) || 0;
@@ -47,9 +50,10 @@ export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "";
 // Site chrome switches. A one-page tool can drop the header nav (the footer and the HTML sitemap
 // still list every page) and the GitHub links.
 export const HEADER_NAV_ENABLED: boolean = true;
-export const GITHUB_LINK_ENABLED: boolean = true;
-/** Brand word: SITE_NAME[0..BRAND_ACCENT_FROM) plain, the rest accented. */
-export const BRAND_ACCENT_FROM: number = 1;
+export const GITHUB_LINK_ENABLED: boolean = false;
+/** Brand word: SITE_NAME[0..BRAND_ACCENT_FROM) plain, the rest accented. 8 = the wordmark's line split
+ * (spec 01 §1): « Atelier » plain, « Chêne & Fil » accented. */
+export const BRAND_ACCENT_FROM: number = 8;
 
 /** MUI colours of one theme mode (hex): primary/secondary main and the text drawn ON the primary. */
 export interface PaletteMode {
@@ -60,8 +64,8 @@ export interface PaletteMode {
 // MUI palette per mode (buttons, chips, focus rings…), read by components/ui/material/theme.ts.
 // The CSS tokens (--accent-1, --bg-0, --btn-fg…) live in styles/tokens.css: keep both in step.
 export const PALETTE: { readonly dark: PaletteMode; readonly light: PaletteMode } = {
-    dark: { primary: "#7c5cff", secondary: "#22d3ee", contrastText: "#fff" },
-    light: { primary: "#7c5cff", secondary: "#22d3ee", contrastText: "#fff" },
+    dark: { primary: "#7FA58C", secondary: "#B07A45", contrastText: "#1C1915" },
+    light: { primary: "#2F4A3A", secondary: "#B07A45", contrastText: "#FFFDF9" },
 };
 
 /**
@@ -70,6 +74,14 @@ export const PALETTE: { readonly dark: PaletteMode; readonly light: PaletteMode 
  * (docs/seo-layout.md → Pre-hydration splash).
  */
 export const SPLASH: { readonly logo: boolean; readonly bar: boolean } = { logo: false, bar: true };
+
+// Fictional business facts (spec 01 §8, original spec §1/§3): NEVER a real person, address, phone or
+// company number. The demo-notice wording lives in the messages (spec 03); these are the data.
+export const CONTACT_PHONE = "02 00 00 00 00";
+export const CONTACT_EMAIL = "contact@example.com";
+export const CONTACT_ADDRESS = "7 Rue des Menuisiers, 44000 Nantes";
+/** Opening hours of the fictional workshop (original spec §3): Tue–Sat 8:30–18:00. */
+export const CONTACT_HOURS = "Tue–Sat 8:30–18:00";
 
 export type LocaleCode = "fr" | "en" | "es" | "de" | "it" | "pt";
 export interface LocaleMeta {
@@ -97,7 +109,7 @@ export const LOCALES: LocaleMeta[] = LOCALE_META.map((l) => ({
 // Markdown articles section (listing, article pages, home "latest articles" block, nav entry and
 // sitemap entries). false => every article surface disappears and /articles answers 404; the
 // files in content/articles/ stay in the repo but are not published. See docs/articles.md.
-export const ARTICLES_ENABLED: boolean = true;
+export const ARTICLES_ENABLED: boolean = false;
 
 // Markdown collections: the articles (the default collection, switched by ARTICLES_ENABLED), then
 // any other one, e.g. { id: "reminders", enabled: true, href: "/reminders", itemHref:
@@ -112,7 +124,20 @@ export const ARTICLES_COLLECTION = {
     namespace: "pages.articles",
     schemaType: "BlogPosting",
 } as const satisfies CollectionConfig;
-export const COLLECTIONS = validateCollections([ARTICLES_COLLECTION]);
+// Projects collection (spec 02 §2): the site's core content. `schemaType: "Article"` because the
+// engine union lacks "CreativeWork" (upstream entry: specs/upstream.md). No badge rules, comments
+// left to the site defaults (inactive without a Disqus shortname); pageSize 6 => 9 demo entries = 2 pages.
+export const REALISATIONS_COLLECTION = {
+    id: "realisations",
+    enabled: true,
+    href: "/projects",
+    itemHref: "/projects/[slug]",
+    pageHref: "/projects/page/[n]",
+    namespace: "pages.projects",
+    schemaType: "Article",
+    pageSize: 6,
+} as const satisfies CollectionConfig;
+export const COLLECTIONS = validateCollections([ARTICLES_COLLECTION, REALISATIONS_COLLECTION]);
 export type Collection = (typeof COLLECTIONS)[number];
 export const getCollection = (id: string): Collection => findCollection(COLLECTIONS, id);
 // "New" / "Archive" badge rules and comments switch of EVERY collection; a collection's own value
@@ -143,12 +168,12 @@ interface NavEntry {
     readonly header?: boolean;
 }
 const ALL_NAV = [
-    { href: "/", key: "nav.home" },
-    { href: "/articles", key: "nav.articles" },
-    { href: "/sitemap", key: "nav.sitemap" },
-    { href: "/legal", key: "nav.legal" },
-    { href: "/privacy", key: "nav.privacy" },
-    { href: "/cookies", key: "nav.cookies" },
+    { href: "/projects", key: "nav.projects" },
+    { href: "/craft", key: "nav.craft" },
+    { href: "/appointment", key: "nav.appointment" },
+    { href: "/legal", key: "nav.legal", header: false },
+    { href: "/privacy", key: "nav.privacy", header: false },
+    { href: "/cookies", key: "nav.cookies", header: false },
 ] as const satisfies readonly NavEntry[];
 export const NAV: readonly (NavEntry & (typeof ALL_NAV)[number])[] = ALL_NAV.filter(
     (n) => !HIDDEN_HREFS.includes(n.href),

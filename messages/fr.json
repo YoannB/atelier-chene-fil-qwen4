@@ -1,22 +1,27 @@
 {
     "nav": {
         "home": "Accueil",
+        "projects": "Réalisations",
+        "craft": "Savoir-faire",
+        "appointment": "Rendez-vous",
         "articles": "Articles",
         "sitemap": "Plan du site",
         "legal": "Mentions légales",
-        "privacy": "Confidentialité",
+        "privacy": "Politique de confidentialité",
         "cookies": "Cookies",
         "github": "GitHub",
         "menu": "Menu",
-        "mainLabel": "Principale",
-        "footerLabel": "Pied de page",
+        "mainLabel": "Navigation principale",
+        "footerLabel": "Navigation du pied de page",
         "breadcrumbLabel": "Fil d'Ariane"
     },
     "hero": {
         "badge": "Votre assistant IA, prêt en un clic",
         "titleLead": "Le boilerplate Next.js pour vos",
         "rotating": ["agents IA", "sites SEO", "apps Next.js", "démos OpenRouter"],
-        "subtitle": "Un socle moderne, rapide et SEO pour créer facilement des applications web avec l'IA. Composants prêts à l'emploi, multilingue, déployable sur Netlify.",
+        "title": "Le bois, sur mesure",
+        "subtitle": "Un savoir-faire artisanal pour des projets uniques et durables.",
+        "cta": "Prendre rendez-vous",
         "ctaDemo": "Voir la démo",
         "ctaPlan": "Plan du site",
         "scrollCue": "Faire défiler vers le bas",
@@ -100,17 +105,6 @@
     "seo": {
         "title": "Guides & tutoriels",
         "videoCaption": "Apprendre à créer des applications modernes avec Next.js 16",
-        "articlesTitle": "Pourquoi choisir {site} ?",
-        "why": [
-            "Un socle Next.js 16 ultra performant",
-            "SEO optimisé et multilingue (6 langues)",
-            "Composants UI réutilisables (Material UI)",
-            "Intégration simple avec l'IA (OpenRouter)",
-            "Déployable en un clic sur Netlify"
-        ],
-        "ctaTitle": "Prêt à démarrer ?",
-        "ctaText": "Explorez les composants et testez l'IA dès maintenant pour voir ce que vous pouvez créer !",
-        "ctaButton": "Tester l'IA",
         "a1": {
             "title": "Next.js 16 : le tutoriel complet (2026)",
             "summary": "Découvrez comment créer une application full stack avec Next.js 16, en 13 étapes simples et concrètes : App Router, RSC, Server Actions, Turbopack, PPR, Prisma, Auth.js et déploiement.",
@@ -130,18 +124,7 @@
             "duration": "10 min"
         }
     },
-    "features": {
-        "multilang": "Multi-langues",
-        "multilangSub": "FR, EN, ES, DE, IT, PT",
-        "theme": "Mode clair / sombre",
-        "themeSub": "Selon votre système",
-        "cookies": "Cookies",
-        "cookiesSub": "Gestion du consentement",
-        "storage": "Stockage local",
-        "storageSub": "Vos données sont locales",
-        "security": "Sécurisé",
-        "securitySub": "Protection anti-bots"
-    },
+    "features": {},
     "faq": {
         "title": "Questions fréquentes",
         "items": [
@@ -168,7 +151,7 @@
         ]
     },
     "footer": {
-        "tagline": "Votre base pour des apps IA modernes",
+        "tagline": "Site de démonstration — entreprise fictive. Atelier Chêne & Fil, 7 Rue des Menuisiers, 44000 Nantes. Ouvert du mardi au samedi, 8h30–18h00. Tél. 02 00 00 00 00 — contact@example.com",
         "rights": "© {year} {site}. Tous droits réservés.",
         "builtWith": "Construit avec Next.js, Material UI, next-intl et OpenRouter"
     },
@@ -207,7 +190,9 @@
         "close": "Fermer",
         "newTab": "(nouvel onglet)",
         "skipToContent": "Aller au contenu",
-        "notifications": "Notifications"
+        "notifications": "Notifications",
+        "demoNotice": "Site de démonstration — entreprise fictive",
+        "soon": "Bientôt"
     },
     "pages": {
         "sitemap": {
@@ -221,7 +206,7 @@
                 {
                     "heading": "Éditeur du site",
                     "body": [
-                        "Le présent site est édité par {editorName}, entrepreneur individuel exerçant sous l'enseigne {tradeName}, immatriculé sous le numéro SIREN {siren} (code APE {apeCode} - Programmation informatique), inscrit au registre national des entreprises, dont le siège est situé {addressKind, select, city {à {address}} other {{address}}}. Entreprise individuelle sans capital social ; activité déclarée le {declaredDate}.",
+                        "Le présent site est édité par {editorName}, exerçant sous l'enseigne {tradeName}, immatriculé sous le numéro SIREN {siren} (code APE {apeCode} - Fabrication de charpentes en bois), inscrit au registre national des entreprises, dont le siège est situé {addressKind, select, city {à {address}} other {{address}}}. Activité déclarée le {declaredDate}.",
                         "Directeur de la publication : {publicationDirector}. Contact : {contactEmail}."
                     ]
                 },
@@ -268,7 +253,7 @@
                 {
                     "heading": "Responsable de traitement",
                     "body": [
-                        "Le responsable du traitement est {editorName}, entrepreneur individuel exerçant sous l'enseigne {tradeName}, immatriculé sous le numéro SIREN {siren} (code APE {apeCode} - Programmation informatique), inscrit au registre national des entreprises, dont le siège est situé {addressKind, select, city {à {address}} other {{address}}}.",
+                        "Le responsable du traitement est {editorName}, exerçant sous l'enseigne {tradeName}, immatriculé sous le numéro SIREN {siren} (code APE {apeCode} - Fabrication de charpentes en bois), inscrit au registre national des entreprises, dont le siège est situé {addressKind, select, city {à {address}} other {{address}}}.",
                         "Contact : {contactEmail}. Pour toute question relative à la protection des données, vous pouvez utiliser cette adresse e-mail."
                     ]
                 },
@@ -473,16 +458,139 @@
             "publishedOn": "Publié le {date}",
             "onlyIn": "Disponible uniquement en {language}",
             "empty": "Aucun article pour le moment."
+        },
+        "projects": {
+            "title": "Nos réalisations",
+            "intro": "Réalisations en bois massif conçues sur mesure dans notre atelier : escaliers, cuisines, rangements, portes, mobilier et extérieurs.",
+            "empty": "Aucune réalisation pour le moment.",
+            "viewAll": "Toutes nos réalisations",
+            "latest": "Dernières réalisations",
+            "publishedOn": "Publié le {date}",
+            "categories": {
+                "all": "Tous",
+                "nav": "Filtrer par catégorie",
+                "stairs": "Escaliers",
+                "kitchen": "Cuisines",
+                "storage": "Rangements",
+                "door": "Portes",
+                "furniture": "Mobilier",
+                "outdoor": "Extérieur"
+            },
+            "detail": {
+                "category": "Catégorie",
+                "date": "Date",
+                "city": "Ville",
+                "wood": "Essence",
+                "duration": "Durée",
+                "prev": "Projet plus récent",
+                "next": "Projet plus ancien",
+                "similar": "Un projet similaire ?"
+            },
+            "gallery": {
+                "previous": "Photo précédente",
+                "next": "Photo suivante",
+                "close": "Fermer",
+                "counter": "{current} / {total}"
+            }
+        },
+        "craft": {
+            "title": "Savoir-faire",
+            "intro": "Menuiserie artisanale à Nantes : nos matières, notre méthode et notre zone d'intervention, du premier échange à la pose.",
+            "sections": [
+                {
+                    "heading": "L'atelier",
+                    "body": [
+                        "L'atelier Chêne & Fil est une menuiserie artisanale de Nantes. Nous y recevons les bois, nous traçons chaque pièce et nous l'assemblons à la main.",
+                        "Nous travaillons en petites séries, au plus près de vos envies, et nous aimons les gestes simples et durables."
+                    ]
+                },
+                {
+                    "heading": "Les matières",
+                    "body": [
+                        "Nous travaillons quatre essences massives : le chêne, le frêne, le noyer et le douglas. Le chêne et le frêne structurent escaliers, cuisines et mobilier ; le noyer apporte des teintes profondes ; le douglas convient aux extérieurs.",
+                        "Nous privilégions des bois à origine locale et certifiée, sélectionnés pour la stabilité de vos pièces."
+                    ]
+                },
+                {
+                    "heading": "La méthode",
+                    "body": [
+                        "Chaque projet suit quatre étapes :",
+                        {
+                            "list": [
+                                "La demande de rendez-vous : un appel ou un email suffit ; nous vous répondons sous deux jours ouvrés.",
+                                "La visite et les mesures : nous venons sur place relever les mesures et écouter vos envies.",
+                                "Le devis détaillé : vous recevez une proposition claire et chiffrée, sans engagement.",
+                                "La fabrication et la pose : nous travaillons en atelier, puis nous installons la pièce chez vous, dans les délais convenus."
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "heading": "Le secteur",
+                    "body": [
+                        "Nous intervenons dans toute la Loire-Atlantique et la Vendée (44/85), au départ de notre atelier de Nantes.",
+                        "Au-delà de cette zone, contactez-nous : nous étudions chaque projet."
+                    ]
+                }
+            ]
+        },
+        "appointment": {
+            "title": "Prendre rendez-vous",
+            "intro": "Décrivez votre projet bois : nous vous répondons sous deux jours ouvrés, en atelier ou sur place, en Loire-Atlantique et Vendée (44/85).",
+            "form": {
+                "name": "Nom",
+                "email": "Email",
+                "phone": "Téléphone",
+                "postalCode": "Code postal",
+                "projectType": "Type de projet",
+                "projectTypePlaceholder": "Sélectionnez un type",
+                "date": "Date souhaitée",
+                "slot": "Créneau",
+                "message": "Message",
+                "messagePlaceholder": "Décrivez votre projet : essence, dimensions, lieu, délai souhaité...",
+                "consent": "J'accepte que mes données soient utilisées pour répondre à ma demande",
+                "submit": "Envoyer la demande",
+                "formLevelError": "Trop de demandes ont été envoyées récemment. Veuillez réessayer un peu plus tard.",
+                "charCounter": "{count} / {max} caractères",
+                "confirmationTitle": "Récapitulatif de votre demande",
+                "reference": "Référence",
+                "demoNotice": "Démo : aucune demande n'a été envoyée.",
+                "projectTypeOptions": {
+                    "escalier": "Escalier",
+                    "cuisine": "Cuisine",
+                    "rangement-bibliotheque": "Rangement · bibliothèque",
+                    "porte": "Porte",
+                    "mobilier": "Mobilier",
+                    "exterieur-terrasse": "Extérieur · terrasse",
+                    "autre": "Autre"
+                },
+                "slotOptions": {
+                    "matin": "Matin",
+                    "apres-midi": "Après-midi"
+                },
+                "errorMessages": {
+                    "required": "Ce champ est obligatoire.",
+                    "invalid": "Cette valeur n'est pas valide.",
+                    "too_short": "Cette valeur est trop courte.",
+                    "too_long": "Cette valeur est trop longue.",
+                    "out_of_range": "Choisissez une date comprise entre 3 et 90 jours à compter d'aujourd'hui.",
+                    "wrong_day": "L'atelier est fermé le dimanche et le lundi : choisissez une date du mardi au samedi."
+                },
+                "warningMessages": {
+                    "outside_service_area": "Ce code postal est hors de notre zone d'intervention (Loire-Atlantique et Vendée, 44/85). Nous étudions néanmoins chaque projet."
+                }
+            }
         }
     },
     "notFound": {
         "text": "Nous avons fouillé tout le multivers : cette page n'existe dans aucune réalité connue.",
-        "home": "Retour à l'accueil"
+        "home": "Retour à l'accueil",
+        "projects": "Voir nos réalisations"
     },
     "meta": {
         "home": {
-            "title": "Axons - le boilerplate Next.js pour vos agents IA",
-            "description": "Un socle Next.js 16 moderne, rapide et SEO pour créer des applications IA multilingues, déployables sur Netlify."
+            "title": "Atelier Chêne & Fil — Menuiserie sur mesure à Nantes",
+            "description": "Menuiserie sur mesure en chêne massif à Nantes : pièces uniques, fabrication artisanale et pose. Un savoir-faire durable pour vos projets. Prenez rendez-vous."
         }
     },
     "entryStatus": {
@@ -508,5 +616,36 @@
         "show": "Afficher les commentaires",
         "always": "Toujours afficher les commentaires",
         "loading": "Chargement des commentaires..."
+    },
+    "valueProps": {
+        "matieres": {
+            "title": "Matières",
+            "line1": "Bois massif et essences locales : chêne, frêne, noyer, douglas.",
+            "line2": "Des pièces uniques, assemblées avec soin dans notre atelier nantais.",
+            "link": "En savoir plus"
+        },
+        "methode": {
+            "title": "Méthode",
+            "line1": "Quatre étapes claires, du premier échange à la pose chez vous.",
+            "line2": "Un devis détaillé avant chaque chantier, sans surprise.",
+            "link": "En savoir plus"
+        },
+        "proximite": {
+            "title": "Proximité",
+            "line1": "Basés à Nantes, nous intervenons en Loire-Atlantique et Vendée (44/85).",
+            "line2": "Atelier ouvert du mardi au samedi, visite sur rendez-vous.",
+            "link": "En savoir plus"
+        }
+    },
+    "process": {
+        "title": "Comment ça se passe",
+        "step1Title": "Demande de rendez-vous",
+        "step1Desc": "Un appel ou un email suffit ; nous vous répondons sous deux jours ouvrés.",
+        "step2Title": "Visite et mesures",
+        "step2Desc": "Nous venons sur place relever les mesures et écouter vos envies.",
+        "step3Title": "Devis détaillé",
+        "step3Desc": "Vous recevez un devis clair et chiffré, sans engagement.",
+        "step4Title": "Fabrication et pose",
+        "step4Desc": "Nous fabriquons en atelier, puis nous posons chez vous, dans les délais convenus."
     }
 }

@@ -2,6 +2,7 @@
 // listing route, page N >= 2 the page route, out-of-range / non-canonical numbers hit notFound(),
 // and a collection that fits in one page (or declares no pageHref) renders exactly as before. The
 // content source is mocked with in-memory entries: nothing is added to the site.
+import { ARTICLES_ENABLED } from "@/constants/site";
 import type { ListedArticle } from "@/lib/articles/parse";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -130,7 +131,10 @@ beforeEach(() => {
     env.collectionPageSize = undefined;
 });
 
-describe("paginated listing (25 entries, default page size 10)", () => {
+// ARTICLES_ENABLED = false disables the demo collection, so the real "articles" listing hits
+// notFound(): the describes exercising an enabled listing skip themselves (same guard as
+// tests/e2e/a11y.spec.ts). "a disabled collection" and "ArticleFeed marker" do not.
+describe.skipIf(!ARTICLES_ENABLED)("paginated listing (25 entries, default page size 10)", () => {
     beforeEach(() => {
         source.count = 25;
     });
@@ -210,7 +214,7 @@ describe("a disabled collection", () => {
     });
 });
 
-describe("a listing that fits in one page renders as before", () => {
+describe.skipIf(!ARTICLES_ENABLED)("a listing that fits in one page renders as before", () => {
     it("10 entries: no pager, no page 2", async () => {
         source.count = 10;
         const doc = await page1();
@@ -227,7 +231,7 @@ describe("a listing that fits in one page renders as before", () => {
     });
 });
 
-describe("metadata", () => {
+describe.skipIf(!ARTICLES_ENABLED)("metadata", () => {
     beforeEach(() => {
         source.count = 25;
     });

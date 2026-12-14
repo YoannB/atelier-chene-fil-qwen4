@@ -207,7 +207,8 @@
         "close": "Cerrar",
         "newTab": "(nueva pestaña)",
         "skipToContent": "Ir al contenido",
-        "notifications": "Notificaciones"
+        "notifications": "Notificaciones",
+        "soon": "Pronto"
     },
     "pages": {
         "sitemap": {
@@ -473,6 +474,53 @@
             "publishedOn": "Publicado el {date}",
             "onlyIn": "Disponible solo en {language}",
             "empty": "Todavía no hay artículos."
+        },
+        "appointment": {
+            "title": "Pedir cita",
+            "intro": "Describa su proyecto de madera: respondemos en dos días laborables, en el taller o sobre el terreno, en Loire-Atlantique y Vendée (44/85).",
+            "form": {
+                "name": "Nombre",
+                "email": "Correo electrónico",
+                "phone": "Teléfono",
+                "postalCode": "Código postal",
+                "projectType": "Tipo de proyecto",
+                "projectTypePlaceholder": "Seleccione un tipo",
+                "date": "Fecha deseada",
+                "slot": "Franja horaria",
+                "message": "Mensaje",
+                "messagePlaceholder": "Describa su proyecto: madera, medidas, lugar, plazos...",
+                "consent": "Acepto que mis datos se utilicen para responder a mi solicitud.",
+                "submit": "Enviar la solicitud",
+                "formLevelError": "Se han enviado demasiadas solicitudes recientemente. Vuelva a intentarlo un poco más tarde.",
+                "charCounter": "{count} / {max} caracteres",
+                "confirmationTitle": "Resumen de su solicitud",
+                "reference": "Referencia",
+                "demoNotice": "Demo: no se ha enviado ninguna solicitud.",
+                "projectTypeOptions": {
+                    "escalier": "Escalera",
+                    "cuisine": "Cocina",
+                    "rangement-bibliotheque": "Armario o biblioteca",
+                    "porte": "Puerta",
+                    "mobilier": "Muebles",
+                    "exterieur-terrasse": "Exterior o terraza",
+                    "autre": "Otro"
+                },
+                "slotOptions": {
+                    "matin": "Mañana",
+                    "apres-midi": "Tarde"
+                },
+                "errorMessages": {
+                    "required": "Este campo es obligatorio.",
+                    "invalid": "Este valor no es válido.",
+                    "too_short": "Este valor es demasiado corto.",
+                    "too_long": "Este valor es demasiado largo.",
+                    "out_of_range": "Elija una fecha entre 3 y 90 días a partir de hoy.",
+                    "wrong_day": "El taller está cerrado los domingos y los lunes: elija una fecha de martes a sábado."
+                },
+                "warningMessages": {
+                    "outside_service_area": "Este código postal está fuera de nuestra zona de intervención (Loire-Atlantique y Vendée, 44/85). Aun así, estudiamos cada proyecto."
+                }
+            }
         }
     },
     "notFound": {
@@ -508,5 +556,36 @@
         "show": "Mostrar los comentarios",
         "always": "Mostrar siempre los comentarios",
         "loading": "Cargando los comentarios..."
+    },
+    "valueProps": {
+        "matieres": {
+            "title": "Materiales",
+            "line1": "Madera maciza y esencias locales: roble, fresno, nogal, douglas.",
+            "line2": "Piezas únicas, ensambladas con cuidado en nuestro taller de Nantes.",
+            "link": "Saber más"
+        },
+        "methode": {
+            "title": "Método",
+            "line1": "Cuatro pasos claros, del primer contacto a la instalación en su hogar.",
+            "line2": "Un presupuesto detallado antes de cada proyecto, sin sorpresas.",
+            "link": "Saber más"
+        },
+        "proximite": {
+            "title": "Cercanía",
+            "line1": "Con sede en Nantes, trabajamos en Loire-Atlantique y Vendée (44/85).",
+            "line2": "Taller abierto de martes a sábado, visitas con cita previa.",
+            "link": "Saber más"
+        }
+    },
+    "process": {
+        "title": "Cómo funciona",
+        "step1Title": "Solicitud de cita",
+        "step1Desc": "Basta una llamada o un correo; respondemos en dos días laborables.",
+        "step2Title": "Visita y medidas",
+        "step2Desc": "Nos desplazamos al lugar para tomar medidas y escuchar sus ideas.",
+        "step3Title": "Presupuesto detallado",
+        "step3Desc": "Recibe un presupuesto claro y detallado, sin compromiso.",
+        "step4Title": "Fabricación e instalación",
+        "step4Desc": "Fabricamos en el taller y luego instalamos en su hogar, según los plazos acordados."
     }
 }

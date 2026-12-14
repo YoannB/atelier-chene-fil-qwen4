@@ -39,3 +39,5 @@
 @import "../styles/text-tools.css";
 @import "../styles/ui/tabs.css";
 @import "../styles/ui/terminal.css";
+@import "../styles/pages/appointment.css";
+@import "../styles/pages/projects.css";

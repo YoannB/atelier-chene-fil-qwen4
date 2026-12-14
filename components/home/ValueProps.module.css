@@ -1,0 +1,92 @@
+/* ===== Home savoir-faire value props (components/home/ValueProps) ===== */
+/* Component-scoped CSS module (decision C0, 2026-12-12): home section CSS lives co-located next
+   to its component, zero engine files modified. Colors and fonts come from styles/tokens.css; the
+   engine styles/home/value-props.css still ships the Axons demo selectors but this component no
+   longer uses them (orphaned, left untouched). mockups/home.png shows no dedicated savoir-faire
+   strip on the home page, so the tiles follow the page's design language: serif titles, oak
+   accents, hairline surface cards — the same tokens as LatestArticles.module.css. */
+
+/* Section wrapper: the engine .valueprops class is dead now, so the module owns the padding.
+   Horizontal inset matches the engine .container padding-inline (20px) used by Hero. */
+.section {
+    padding: clamp(48px, 8vw, 88px) 20px;
+}
+
+/* The 3 value tiles: three columns on desktop, collapsing to two then one (same breakpoints as
+   the Réalisations grid in LatestArticles.module.css). */
+.list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 1120px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+@media (max-width: 900px) {
+    .list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 560px) {
+    .list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Tile: hairline surface card mirroring the .card pattern of LatestArticles.module.css
+   (surface background, hairline border, hover lift). */
+.item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 24px 22px;
+    background: var(--surface-1);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-1);
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+.item:hover {
+    border-color: color-mix(in oklab, var(--accent-1) 45%, var(--border-2));
+    box-shadow: var(--shadow-2);
+}
+
+/* Icon takes the oak accent (currentColor). */
+.icon {
+    color: var(--accent-1);
+}
+
+/* Serif tile title, like the mockup's card titles. */
+.title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text-1);
+    overflow-wrap: anywhere;
+}
+
+/* The two description lines. */
+.line {
+    margin: 0;
+    color: var(--text-2);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Link to /craft pinned to the tile bottom (margin-top:auto) so the three links align. */
+.link {
+    margin-top: auto;
+    padding-top: 6px;
+    align-self: flex-start;
+    color: var(--accent-1-text);
+    font-weight: 600;
+}
+.link:hover {
+    text-decoration: underline;
+}

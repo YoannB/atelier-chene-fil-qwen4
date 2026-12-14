@@ -1,20 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/>
-    </linearGradient>
-  </defs>
-  <rect width="48" height="48" rx="10" fill="#0b1020"/>
-  <circle cx="24" cy="24" r="17" fill="none" stroke="#22d3ee" stroke-opacity=".5" stroke-width="1.2">
-    <animate attributeName="r" values="16;18;16" dur="2.4s" repeatCount="indefinite"/>
-  </circle>
-  <path d="M10 30 C 18 30, 18 18, 26 18 S 36 26, 38 16" fill="none" stroke="#22d3ee" stroke-opacity=".6" stroke-width="1.4"/>
-  <circle r="2.6" fill="#22d3ee">
-    <animateMotion dur="3.2s" repeatCount="indefinite" calcMode="spline"
-      keyPoints="0;1;0" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
-      path="M10 30 C 18 30, 18 18, 26 18 S 36 26, 38 16"/>
-  </circle>
-  <path d="M24 12 L33 33 H15 Z" fill="url(#g)">
-    <animate attributeName="opacity" values=".85;1;.85" dur="2.4s" repeatCount="indefinite"/>
-  </path>
+    <!-- Atelier Chene & Fil favicon: end-grain wood-slice emblem, mirroring components/ui/Logo.tsx
+         (same ring geometry, oak #b07a45 / darker oak #8a5a2b heartwood). Static, self-contained:
+         colors are hardcoded (a standalone SVG cannot resolve the site's CSS variables), one unique
+         gradient id. Transparent background so it reads on both light and dark browser tab bars. -->
+    <defs>
+        <radialGradient id="acf-heartwood" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8a5a2b" />
+            <stop offset="100%" stop-color="#b07a45" />
+        </radialGradient>
+    </defs>
+    <!-- Concentric growth rings, oak strokes of decreasing weight (as in the Logo emblem). -->
+    <circle cx="24" cy="24" r="22" fill="none" stroke="#b07a45" stroke-width="2" opacity="0.9" />
+    <circle cx="24" cy="24" r="16.5" fill="none" stroke="#b07a45" stroke-width="1.1" opacity="0.55" />
+    <circle cx="24" cy="24" r="11" fill="none" stroke="#b07a45" stroke-width="1.1" opacity="0.75" />
+    <circle cx="24" cy="24" r="6" fill="none" stroke="#b07a45" stroke-width="1.1" opacity="0.55" />
+    <!-- Checking: radial splits crossing the rings, as in a seasoned slice. -->
+    <path d="M27 21 L38 12 M20 27 L10 38 M22 19 L14 8" fill="none" stroke="#8a5a2b" stroke-width="0.9" opacity="0.45" />
+    <!-- Heartwood: radial gradient, darker oak center to oak edge (light-theme accent tokens). -->
+    <circle cx="24" cy="24" r="3" fill="url(#acf-heartwood)" />
 </svg>

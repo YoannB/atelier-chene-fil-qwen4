@@ -61,6 +61,26 @@ export const PATHNAMES = {
         it: "/cookies",
         pt: "/cookies",
     },
+    "/projects": {
+        fr: "/realisations",
+        en: "/projects",
+    },
+    "/projects/[slug]": {
+        fr: "/realisations/[slug]",
+        en: "/projects/[slug]",
+    },
+    "/projects/page/[n]": {
+        fr: "/realisations/page/[n]",
+        en: "/projects/page/[n]",
+    },
+    "/craft": {
+        fr: "/savoir-faire",
+        en: "/craft",
+    },
+    "/appointment": {
+        fr: "/rendez-vous",
+        en: "/appointment",
+    },
 } as const;
 
 /** Logical key of a STATIC route of `P` (no dynamic `[param]` segment). */

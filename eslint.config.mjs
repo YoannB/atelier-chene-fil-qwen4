@@ -29,6 +29,7 @@ const config = [
             // Claude Code session worktrees (.claude/worktrees/*: full checkouts with their own
             // .next, storybook-static, node_modules…). Flat config does not read .gitignore.
             ".claude/**",
+            "tmp/**",
         ],
     },
 

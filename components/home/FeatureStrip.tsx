@@ -1,40 +1,31 @@
 "use client";
-import { Icon } from "@/components/ui";
-import type { IconName } from "@/components/ui/types";
 import { useTranslations } from "next-intl";
+import styles from "./FeatureStrip.module.css";
 
-const ITEMS: {
-    icon: IconName;
-    k: "multilang" | "theme" | "cookies" | "storage" | "security";
-}[] = [
-    { icon: "globe", k: "multilang" },
-    { icon: "palette", k: "theme" },
-    { icon: "cookie", k: "cookies" },
-    { icon: "box", k: "storage" },
-    { icon: "shield", k: "security" },
-];
+// « Comment ça se passe » : four numbered steps (1 -> 4) describing the process.
+// Scoped CSS module FeatureStrip.module.css (decision C0/C3); the engine
+// styles/home/feature-strip.css is orphaned, left untouched. Numbers are rendered
+// as text, no per-step icon: the numbered progression is the visual cue (icon set
+// checked: star, bolt, heart, shield, clock, globe, palette, cookie, box, sparkles,
+// check, rocket, link, code).
+const STEPS = [1, 2, 3, 4] as const;
 
-// feature-strip is NO LONGER a .container (it is already inside PageShell's Container): the
-// double constraint squashed the 5 items. The fixed-tier grid (see styles/home/feature-strip.css) spreads
-// them on one line when there is room, otherwise wraps cleanly.
-// ICONS: no 'animated' loop here. At rest the sketch (ghost) is shown, and hovering
-// the container (.feature-strip__ico) draws the solid stroke via drawOnce (global CSS),
-// consistent with the hero's 4 tech items (same hover policy).
 export function FeatureStrip() {
-    const t = useTranslations("features");
+    const t = useTranslations("process");
     return (
-        <div className="feature-strip">
-            {ITEMS.map((it) => (
-                <div key={it.k} className="feature-strip__item">
-                    <span className="feature-strip__ico">
-                        <Icon name={it.icon} size={20} />
-                    </span>
-                    <span className="feature-strip__txt">
-                        <b>{t(it.k)}</b>
-                        <em>{t(`${it.k}Sub`)}</em>
-                    </span>
-                </div>
-            ))}
-        </div>
+        <section className={styles.section}>
+            <h2 className={styles.heading}>{t("title")}</h2>
+            <ol className={styles.list}>
+                {STEPS.map((n) => (
+                    <li key={n} className={styles.step}>
+                        <span className={styles.num} aria-hidden="true">
+                            {n}
+                        </span>
+                        <h3 className={styles.stepTitle}>{t(`step${n}Title`)}</h3>
+                        <p className={styles.stepDesc}>{t(`step${n}Desc`)}</p>
+                    </li>
+                ))}
+            </ol>
+        </section>
     );
 }

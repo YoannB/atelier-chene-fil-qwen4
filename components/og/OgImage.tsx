@@ -4,12 +4,12 @@ import { titleSize, type OgImageProps, type OgTheme } from "@/lib/og/model";
 // Colours of the social image, as 6-digit hex: the dark tokens of styles/tokens.css + the MUI
 // accents (PALETTE.dark). Satori reads no CSS variable, so keep them in step when rebranding.
 export const OG_THEME: OgTheme = {
-    background: "#070b16",
-    surface: "#131a30",
-    text: "#eaf0ff",
-    muted: "#9fb0d0",
-    accent1: PALETTE.dark.primary,
-    accent2: PALETTE.dark.secondary,
+    background: "#1c1915", // --bg-0
+    surface: "#26221d", // --surface-1
+    text: "#f6f0e6", // --text-1
+    muted: "#a79b8b", // --muted
+    accent1: PALETTE.dark.primary, // --accent-2 (forest green)
+    accent2: PALETTE.dark.secondary, // --accent-1 (oak)
 };
 
 // The social image (1200x630) of every page, drawn by Satori through `next/og`: flexbox only,
