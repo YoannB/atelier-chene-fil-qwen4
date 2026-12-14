@@ -59,3 +59,8 @@ deno.lock
 
 # Claude Code local state (session worktrees, launch configs)
 .claude/
+/tmp/
+
+# local agent environment, not part of this site
+/.opencode/
+/opencode.json
