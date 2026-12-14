@@ -1,0 +1,276 @@
+/* Home « Prendre rendez-vous » band — mockups/home.png bottom split panel.
+ *
+ * AppointmentForm.tsx is an ENGINE file: it renders no classes (same contract as on /appointment,
+ * see styles/pages/appointment.css), so it is NOT modified. Every rule below is scoped under the
+ * module classes Home.tsx places around the form: descendant selectors only, no :global, no engine
+ * change. The control treatment mirrors styles/pages/appointment.css so the home form keeps the
+ * site's single native-form visual language; the mockup's two-column field grid replaces the
+ * /appointment page's single column.
+ *
+ * Split panel (mockup): from 1024px the band is a two-cell grid — LEFT a photo (.media, /home/
+ * atelier.webp) under a dark-green veil carrying the title/intro, RIGHT the form card. Below that
+ * the cells stack. The veil literals mirror Hero.module.css: the photo and its scrim are
+ * theme-invariant (the photo never changes between themes), so hard-coded rgba is intentional.
+ * Focus rings come from styles/a11y.css.
+ */
+
+/* Band: vertical breathing room around the panel (the page background shows through). */
+.appointment {
+    padding: 48px 20px 72px;
+}
+
+/* Split panel: stacked cells on small screens, photo | form card from 1024px (mockup seam is a
+ * straight vertical line at ~49% of the band). The form card keeps its own max-width via the panel. */
+.panel {
+    max-width: 1020px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+@media (min-width: 1024px) {
+    .panel {
+        grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+        gap: 0;
+    }
+}
+
+/* Media cell: the workshop photo under a horizontal veil — transparent at the left edge (the photo
+ * shows through) ramping to near-solid dark green on the right, where the text column sits.
+ * background-size: cover crops the square-ish photo to the cell, as in the mockup. */
+.media {
+    display: flex;
+    align-items: center;
+    min-height: 320px;
+    padding: 48px 24px;
+    border-radius: var(--radius-md);
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(38, 50, 32, 0) 0%,
+            rgba(38, 50, 32, 0.5) 32%,
+            rgba(38, 50, 32, 0.9) 58%,
+            rgba(38, 50, 32, 0.95) 100%
+        ),
+        url("/home/atelier.webp");
+    background-size: cover;
+    background-position: center;
+}
+
+@media (min-width: 1024px) {
+    /* Straight seam against the form card: left corners rounded, right corners square. */
+    .media {
+        border-radius: var(--radius-md) 0 0 var(--radius-md);
+    }
+}
+
+/* Text column: hugs the seam on the right of the photo (mockup: title/intro column inset ~49%
+ * from the cell's left edge), left-aligned, narrow measure so the title wraps to two lines. */
+.panelText {
+    max-width: 15rem;
+    margin-left: auto;
+}
+
+/* Title: serif display type over the photo, the on-media token keeps it AA in both themes. */
+.panelTitle {
+    margin: 0 0 16px;
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--text-on-media-1);
+}
+
+/* Rule: short tan accent line between title and intro (mockup), echoes the /appointment heading rule. */
+.panelRule {
+    width: 116px;
+    height: 2px;
+    margin: 0 0 20px;
+    border: 0;
+    background: var(--accent-1);
+}
+
+/* Intro: muted cream body copy over the photo. */
+.panelIntro {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-on-media-2);
+}
+
+/* Form card: elevated rounded surface on the page background (mockup: light card). */
+.panel > form {
+    padding: 28px;
+    background: var(--surface-1);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-1);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px 24px;
+}
+
+/* Two-column field grid from tablet up (mockup rows: Nom|Email, Téléphone|Type, Date|Message). */
+@media (min-width: 720px) {
+    .panel > form {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 1024px) {
+    /* Straight seam against the media cell: left corners square so no page-background notch shows. */
+    .panel > form {
+        border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+}
+
+/* Children that span the full grid: error summary, form-level error <p>, slot <fieldset>, consent
+ * row, submit button. The honeypot <div> is absolutely positioned (inline style) and never
+ * affects layout. */
+.panel > form > div:not(:has(> label)),
+.panel > form > p,
+.panel > form > fieldset,
+.panel > form > button {
+    grid-column: 1 / -1;
+}
+
+/* Field wrapper: the unclassed <div> around each label + control + error <p> (same `:has(> label)`
+ * trick as styles/pages/appointment.css). */
+.panel > form > div:has(> label) {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+/* Labels and the time-slot <legend>: muted small labels, as on /appointment. */
+.panel > form label,
+.panel > form legend {
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+/* Native controls: inputs, select, textarea share one treatment (mirrors appointment.css). */
+.panel > form input:not([type="checkbox"]):not([type="radio"]),
+.panel > form select,
+.panel > form textarea {
+    width: 100%;
+    background: var(--bg-0);
+    color: var(--text-1);
+    border: 1px solid var(--border-2);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font: inherit;
+    transition: border-color 0.25s ease;
+}
+.panel > form input:not([type="checkbox"]):not([type="radio"]):hover,
+.panel > form select:hover,
+.panel > form textarea:hover {
+    border-color: color-mix(in oklab, var(--accent-1) 45%, var(--border-2));
+}
+
+/* Checkbox / radio: native controls tinted with the theme accent. */
+.panel > form input[type="checkbox"],
+.panel > form input[type="radio"] {
+    accent-color: var(--accent-2);
+}
+
+/* Consent row: checkbox + label inline, error <p> wraps to its own line. */
+.panel > form > div:has(> input[type="checkbox"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.panel > form > div:has(> input[type="checkbox"]) > p {
+    flex-basis: 100%;
+}
+
+/* Time-slot fieldset: bare reset; each radio sits in its own <div> → one inline row. */
+.panel > form > fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+.panel > form > fieldset > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.panel > form > fieldset > div + div {
+    margin-top: 6px;
+}
+
+/* Submit: full-width accent fill (mockup), the same AA pairing as /appointment. */
+.panel > form > button[type="submit"] {
+    width: 100%;
+    background: var(--accent-2);
+    color: var(--bg-0);
+    border: 0;
+    border-radius: var(--radius-sm);
+    padding: 10px 20px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.25s ease;
+}
+.panel > form > button[type="submit"]:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+.panel > form > button[type="submit"]:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Error feedback: summary tint, danger/warn field messages, tabular counter. */
+.appointment #appointment-error-summary {
+    background: color-mix(in oklab, var(--danger) 8%, transparent);
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+}
+.appointment #appointment-error-summary ul {
+    margin: 0;
+}
+.panel > form p[id$="-error"] {
+    color: var(--danger);
+}
+.panel > form p[id$="-warning"] {
+    color: var(--warn);
+}
+.panel > form p[id$="-error"]:empty,
+.panel > form p[id$="-warning"]:empty {
+    display: none;
+}
+.appointment #appointment-message-count {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+.appointment #appointment-message-count[data-below-min] {
+    color: var(--danger);
+}
+
+/* Confirmation: on success AppointmentConfirmation replaces the form inside the same cell;
+ * same <dl> treatment as /appointment. */
+.panel > section > dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 16px;
+}
+.panel > section > dl > div {
+    display: contents;
+}
+.panel > section > dl dt {
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+.panel > section > dl dd {
+    margin: 0;
+}
+.panel > section > dl dd code {
+    font-family: var(--font-mono);
+    background: var(--surface-2);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+}

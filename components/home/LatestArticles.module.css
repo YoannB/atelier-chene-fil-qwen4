@@ -1,0 +1,127 @@
+/* ===== Home "Réalisations" section (components/home/LatestArticles) ===== */
+/* Component-scoped CSS module (decision C0, 2026-12-12): home section CSS lives co-located next to
+   its component, zero engine files modified. Colors and fonts come from styles/tokens.css. The engine
+   Section (components/ui/Section.tsx, engine file, never modified) renders
+   <section class="section …"><h2 class="section__title">…; the element selectors below reach that h2
+    from the scoped .section wrapper, so no :global is needed. Mockup note: mockups/home.png shows a
+    project photo across the top of each card (front-matter `image`, phase E of the current phase);
+    the photo is full-bleed inside the card radius, the title + date sit in a padded .body below it. */
+
+/* .section is the wrapper class passed to the engine Section className prop; it exists only as the
+   hook for the heading selectors below (the engine .section already pads and guards min-width). */
+
+/* Mockup heading: dark-green serif title framed by two fine oak rules. The engine .section__title is
+   display:flex, so the ::before/::after become the two rules as flex items on either side of the text.
+   --accent-2-text is the dark green in the light theme (the mockup) and flips to the light green in
+   the dark theme so the title keeps its contrast (see the contrast notes in styles/tokens.css).
+   Mockup geometry (mockups/home.png at 1024): the ornament group is inset, not full-bleed — the group
+   spans x=173..850 (≈680px wide, centred) with ≈32px of air between each rule and the title. The max-width
+   band + auto margins reproduce that inset at any viewport; the clamp keeps the air from squeezing the
+   rules to dots on phones (where the title alone fills the container). */
+.section h2 {
+    margin: 0 auto 36px;
+    max-width: 42.5rem;
+    gap: clamp(1rem, 3vw, 2rem);
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 600;
+    color: var(--accent-2-text);
+}
+.section h2::before,
+.section h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--accent-1);
+}
+
+/* The 3×2 grid: three columns on desktop, collapsing to two then one. */
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+@media (max-width: 900px) {
+    .list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 560px) {
+    .list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Card: cover photo on top + text block below, mirroring the engine .card surface pattern of
+   styles/layout/containers.css (surface background, hairline border, hover lift). Padding and gap
+   live on .body so the photo can go full-bleed to the card edges. */
+.card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--surface-1);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-1);
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+.card:hover {
+    border-color: color-mix(in oklab, var(--accent-1) 45%, var(--border-2));
+    box-shadow: var(--shadow-2);
+}
+
+/* Cover photo across the top edge, full-bleed (mockups/home.png): 3:2 like the mockup, object-fit
+   cover, theme-neutral surface while it loads (same convention as the engine .article-card__thumb). */
+.cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: var(--surface-2);
+}
+
+/* Text block under the cover: the padding the card itself used to carry. */
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px;
+}
+
+/* Serif card title, like the mockup. */
+.title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text-1);
+    overflow-wrap: anywhere;
+}
+
+/* Month + year line under the title. */
+.date {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* View-all link below the grid; --accent-1-text is the theme-aware oak used for accent TEXT. */
+.all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 28px;
+    color: var(--accent-1-text);
+    font-weight: 600;
+}
+.all:hover {
+    text-decoration: underline;
+}

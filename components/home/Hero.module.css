@@ -1,0 +1,75 @@
+/* ===== Home hero (components/home/Hero) ===== */
+/* Component-scoped CSS module (decision C0, 2026-12-12): home section CSS lives co-located next
+   to its component, zero engine files modified. Colors and fonts come from styles/tokens.css; the
+   engine styles/home/hero.css still ships the Axons demo-hero selectors but this component no
+   longer uses them. The mockup's photo backdrop is wired here (Phase 5 step 2.1, 2026-12-13):
+   public/home/hero.webp as a cover background on .hero. */
+
+.hero {
+    /* The engine container chain gave the plain .hero class min-width: 0; keep that guard. */
+    min-width: 0;
+    /* Full-bleed photo band like the mockup: cancel the engine .container padding-inline (20px)
+       so the photo reaches the viewport edges below 1280px, matching the mockup's edge-to-edge
+       band. Above 1280px the container max-width centres the band (deliberate, no 100vw overflow
+       risk — html has overflow-x: clip). */
+    margin-inline: -20px;
+    /* Horizontal inset of the copy matches the mockup (~5.4% of the band width, 55px at 1024). */
+    padding: clamp(48px, 9vw, 104px) clamp(24px, 5.4vw, 96px);
+    /* Photo backdrop (public/home/hero.webp, human-verified, 584x402) + readability scrim: the
+       left third of the photo is a mid-tone warm wall (~5:1 under white ink), and the left-to-right
+       scrim keeps the copy zone comfortably above AA in both themes. The photo itself is the
+       background layer; the scrim is a paint layer, so no extra DOM node and the page stays static. */
+    background-image:
+        linear-gradient(90deg, rgba(24, 18, 12, 0.52) 0%, rgba(24, 18, 12, 0.34) 42%, rgba(24, 18, 12, 0) 74%),
+        url("/home/hero.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Left text column: bounded so the title/subtitle keep the mockup's narrow measure and stay a
+   left column once the photo backdrop lands beside them. */
+.copy {
+    min-width: 0;
+    max-width: 680px;
+}
+
+/* The thin oak rule above the H1 (mockup): a short decorative line, not a content separator. */
+.rule {
+    border: 0;
+    width: 72px;
+    height: 2px;
+    margin: 0 0 28px;
+    background: var(--accent-1);
+}
+
+/* Serif display title, white on the photo (mockup). The on-media tokens are theme-invariant: the
+   photo backdrop does not change with the theme, so its ink does not either. The narrow measure
+   reproduces the mockup's two-line wrap ("Le bois," / "sur mesure") and keeps the display ink
+   inside the strong part of the left scrim, where the photo is mid-tone and white clears AA.
+   px (not ch) because the mockup's measure is a fixed design width, not a font metric. */
+.title {
+    margin: 0 0 20px;
+    max-width: 380px;
+    font-family: var(--font-serif);
+    font-size: clamp(2.6rem, 6.5vw, 4.8rem);
+    font-weight: 600;
+    line-height: 1.08;
+    color: var(--text-on-media-1);
+    overflow-wrap: anywhere;
+}
+
+/* Sans subtitle, wrapped like the mockup (two lines, ~355px), softer ink on the photo. The fixed
+   measure keeps the second line off the bright staircase zone on the right of the photo. */
+.sub {
+    margin: 0;
+    max-width: 355px;
+    color: var(--text-on-media-2);
+    font-size: 1.06rem;
+    line-height: 1.6;
+}
+
+/* The pill CTA itself is the engine Button (variant primary); this only sets the gap below it. */
+.cta {
+    margin-top: 32px;
+}
