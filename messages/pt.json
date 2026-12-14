@@ -473,6 +473,53 @@
             "publishedOn": "Publicado em {date}",
             "onlyIn": "Disponível apenas em {language}",
             "empty": "Ainda não há artigos."
+        },
+        "appointment": {
+            "title": "Pedir marcação",
+            "intro": "Descreva o seu projeto de madeira: respondemos em dois dias úteis, na oficina ou no local, em Loire-Atlantique e Vendée (44/85).",
+            "form": {
+                "name": "Nome",
+                "email": "Email",
+                "phone": "Telefone",
+                "postalCode": "Código postal",
+                "projectType": "Tipo de projeto",
+                "projectTypePlaceholder": "Selecione um tipo",
+                "date": "Data pretendida",
+                "slot": "Horário",
+                "message": "Mensagem",
+                "messagePlaceholder": "Descreva o seu projeto: madeira, medidas, local, prazos...",
+                "consent": "Aceito que os meus dados sejam utilizados para responder ao meu pedido.",
+                "submit": "Enviar o pedido",
+                "formLevelError": "Foram enviados demasiados pedidos recentemente. Tente novamente um pouco mais tarde.",
+                "charCounter": "{count} / {max} caracteres",
+                "confirmationTitle": "Resumo do seu pedido",
+                "reference": "Referência",
+                "demoNotice": "Demo: nenhum pedido foi enviado.",
+                "projectTypeOptions": {
+                    "escalier": "Escada",
+                    "cuisine": "Cozinha",
+                    "rangement-bibliotheque": "Armário ou biblioteca",
+                    "porte": "Porta",
+                    "mobilier": "Móveis",
+                    "exterieur-terrasse": "Exterior ou terraço",
+                    "autre": "Outro"
+                },
+                "slotOptions": {
+                    "matin": "Manhã",
+                    "apres-midi": "Tarde"
+                },
+                "errorMessages": {
+                    "required": "Este campo é obrigatório.",
+                    "invalid": "Este valor não é válido.",
+                    "too_short": "Este valor está demasiado curto.",
+                    "too_long": "Este valor está demasiado longo.",
+                    "out_of_range": "Escolha uma data entre 3 e 90 dias a partir de hoje.",
+                    "wrong_day": "A oficina está encerrada ao domingo e à segunda-feira: escolha uma data de terça a sábado."
+                },
+                "warningMessages": {
+                    "outside_service_area": "Este código postal está fora da nossa zona de intervenção (Loire-Atlantique e Vendée, 44/85). Ainda assim, avaliamos cada projeto."
+                }
+            }
         }
     },
     "notFound": {
@@ -508,5 +555,36 @@
         "show": "Mostrar os comentários",
         "always": "Mostrar sempre os comentários",
         "loading": "A carregar os comentários..."
+    },
+    "valueProps": {
+        "matieres": {
+            "title": "Materiais",
+            "line1": "Madeira maciça e essências locais: carvalho, freixo, nogueira, pinho-de-Oregon.",
+            "line2": "Peças únicas, montadas com cuidado na nossa oficina de Nantes.",
+            "link": "Saber mais"
+        },
+        "methode": {
+            "title": "Método",
+            "line1": "Quatro passos claros, do primeiro contacto à instalação na sua casa.",
+            "line2": "Um orçamento detalhado antes de cada projeto, sem surpresas.",
+            "link": "Saber mais"
+        },
+        "proximite": {
+            "title": "Proximidade",
+            "line1": "Com sede em Nantes, trabalhamos em Loire-Atlantique e Vendée (44/85).",
+            "line2": "Oficina aberta de terça a sábado, visitas por marcação.",
+            "link": "Saber mais"
+        }
+    },
+    "process": {
+        "title": "Como funciona",
+        "step1Title": "Pedido de marcação",
+        "step1Desc": "Basta uma chamada ou um email; respondemos em dois dias úteis.",
+        "step2Title": "Visita e medições",
+        "step2Desc": "Deslocamo-nos ao local para tirar as medidas e ouvir as suas ideias.",
+        "step3Title": "Orçamento detalhado",
+        "step3Desc": "Recebe um orçamento claro e detalhado, sem compromisso.",
+        "step4Title": "Fabrico e instalação",
+        "step4Desc": "Fabricamos na oficina e depois instalamos na sua casa, nos prazos combinados."
     }
 }

@@ -473,6 +473,53 @@
             "publishedOn": "Pubblicato il {date}",
             "onlyIn": "Disponibile solo in {language}",
             "empty": "Ancora nessun articolo."
+        },
+        "appointment": {
+            "title": "Fissare un appuntamento",
+            "intro": "Descrivete il progetto in legno: rispondiamo entro due giorni lavorativi, in laboratorio o sul posto, in Loire-Atlantique e Vendée (44/85).",
+            "form": {
+                "name": "Nome",
+                "email": "Email",
+                "phone": "Telefono",
+                "postalCode": "CAP",
+                "projectType": "Tipo di progetto",
+                "projectTypePlaceholder": "Selezionate un tipo",
+                "date": "Data desiderata",
+                "slot": "Fascia oraria",
+                "message": "Messaggio",
+                "messagePlaceholder": "Descrivete il vostro progetto: legno, misure, luogo, tempi...",
+                "consent": "Accetto che i miei dati siano utilizzati per rispondere alla mia richiesta.",
+                "submit": "Invia la richiesta",
+                "formLevelError": "Sono state inviate troppe richieste di recente. Riprovate tra un po'.",
+                "charCounter": "{count} / {max} caratteri",
+                "confirmationTitle": "Riepilogo della vostra richiesta",
+                "reference": "Riferimento",
+                "demoNotice": "Demo: nessuna richiesta è stata inviata.",
+                "projectTypeOptions": {
+                    "escalier": "Scala",
+                    "cuisine": "Cucina",
+                    "rangement-bibliotheque": "Armadio o libreria",
+                    "porte": "Porta",
+                    "mobilier": "Mobili",
+                    "exterieur-terrasse": "Esterno o terrazza",
+                    "autre": "Altro"
+                },
+                "slotOptions": {
+                    "matin": "Mattina",
+                    "apres-midi": "Pomeriggio"
+                },
+                "errorMessages": {
+                    "required": "Questo campo è obbligatorio.",
+                    "invalid": "Questo valore non è valido.",
+                    "too_short": "Questo valore è troppo breve.",
+                    "too_long": "Questo valore è troppo lungo.",
+                    "out_of_range": "Scegliete una data tra 3 e 90 giorni da oggi.",
+                    "wrong_day": "Il laboratorio è chiuso la domenica e il lunedì: scegliete una data da martedì a sabato."
+                },
+                "warningMessages": {
+                    "outside_service_area": "Questo CAP è fuori dalla nostra zona di intervento (Loire-Atlantique e Vendée, 44/85). Studiamo comunque ogni progetto."
+                }
+            }
         }
     },
     "notFound": {
@@ -508,5 +555,36 @@
         "show": "Mostra i commenti",
         "always": "Mostra sempre i commenti",
         "loading": "Caricamento dei commenti..."
+    },
+    "valueProps": {
+        "matieres": {
+            "title": "Materiali",
+            "line1": "Legno massello e essenze locali: rovere, frassino, noce, douglas.",
+            "line2": "Pezzi unici, assemblati con cura nel nostro laboratorio di Nantes.",
+            "link": "Scopri di più"
+        },
+        "methode": {
+            "title": "Metodo",
+            "line1": "Quattro passi chiari, dal primo scambio all'installazione a casa vostra.",
+            "line2": "Un preventivo dettagliato prima di ogni progetto, senza sorprese.",
+            "link": "Scopri di più"
+        },
+        "proximite": {
+            "title": "Prossimità",
+            "line1": "Con sede a Nantes, operiamo in Loire-Atlantique e Vendée (44/85).",
+            "line2": "Laboratorio aperto da martedì a sabato, visite su appuntamento.",
+            "link": "Scopri di più"
+        }
+    },
+    "process": {
+        "title": "Come funziona",
+        "step1Title": "Richiesta di appuntamento",
+        "step1Desc": "Basta una telefonata o un'email; rispondiamo entro due giorni lavorativi.",
+        "step2Title": "Visita e misure",
+        "step2Desc": "Veniamo sul posto per rilevare le misure e ascoltare le vostre idee.",
+        "step3Title": "Preventivo dettagliato",
+        "step3Desc": "Ricevete un preventivo chiaro e dettagliato, senza impegno.",
+        "step4Title": "Fabbricazione e installazione",
+        "step4Desc": "Fabbrichiamo nel laboratorio e poi installiamo a casa vostra, nei tempi concordati."
     }
 }

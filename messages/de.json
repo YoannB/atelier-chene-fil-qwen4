@@ -473,6 +473,53 @@
             "publishedOn": "Veröffentlicht am {date}",
             "onlyIn": "Nur auf {language} verfügbar",
             "empty": "Noch keine Artikel."
+        },
+        "appointment": {
+            "title": "Termin vereinbaren",
+            "intro": "Beschreiben Sie Ihr Holzprojekt: wir antworten innerhalb von zwei Werktagen, in der Werkstatt oder vor Ort, in Loire-Atlantique und Vendée (44/85).",
+            "form": {
+                "name": "Name",
+                "email": "E-Mail",
+                "phone": "Telefon",
+                "postalCode": "Postleitzahl",
+                "projectType": "Projektart",
+                "projectTypePlaceholder": "Typ auswählen",
+                "date": "Wunschtermin",
+                "slot": "Wunschzeitraum",
+                "message": "Nachricht",
+                "messagePlaceholder": "Beschreiben Sie Ihr Projekt: Holz, Maße, Ort, gewünschter Zeitrahmen...",
+                "consent": "Ich stimme zu, dass meine Daten zur Beantwortung meiner Anfrage verwendet werden.",
+                "submit": "Anfrage senden",
+                "formLevelError": "Es wurden kürzlich zu viele Anfragen gesendet. Bitte versuchen Sie es später noch einmal.",
+                "charCounter": "{count} / {max} Zeichen",
+                "confirmationTitle": "Zusammenfassung Ihrer Anfrage",
+                "reference": "Referenz",
+                "demoNotice": "Demo: keine Anfrage wurde gesendet.",
+                "projectTypeOptions": {
+                    "escalier": "Treppe",
+                    "cuisine": "Küche",
+                    "rangement-bibliotheque": "Regal oder Bibliothek",
+                    "porte": "Tür",
+                    "mobilier": "Möbel",
+                    "exterieur-terrasse": "Außenbereich oder Terrasse",
+                    "autre": "Sonstiges"
+                },
+                "slotOptions": {
+                    "matin": "Vormittag",
+                    "apres-midi": "Nachmittag"
+                },
+                "errorMessages": {
+                    "required": "Dieses Feld ist erforderlich.",
+                    "invalid": "Dieser Wert ist ungültig.",
+                    "too_short": "Dieser Wert ist zu kurz.",
+                    "too_long": "Dieser Wert ist zu lang.",
+                    "out_of_range": "Wählen Sie einen Termin zwischen 3 und 90 Tagen ab heute.",
+                    "wrong_day": "Die Werkstatt ist Sonntag und Montag geschlossen: Bitte wählen Sie einen Termin von Dienstag bis Samstag."
+                },
+                "warningMessages": {
+                    "outside_service_area": "Diese Postleitzahl liegt außerhalb unseres Einsatzgebiets (Loire-Atlantique und Vendée, 44/85). Wir prüfen dieses Projekt dennoch."
+                }
+            }
         }
     },
     "notFound": {
@@ -508,5 +555,36 @@
         "show": "Kommentare anzeigen",
         "always": "Kommentare immer anzeigen",
         "loading": "Kommentare werden geladen..."
+    },
+    "valueProps": {
+        "matieres": {
+            "title": "Materialien",
+            "line1": "Massivholz und lokale Hölzer: Eiche, Esche, Nussbaum, Douglasie.",
+            "line2": "Unikate, sorgfältig zusammengebaut in unserer Werkstatt in Nantes.",
+            "link": "Mehr erfahren"
+        },
+        "methode": {
+            "title": "Methode",
+            "line1": "Vier klare Schritte, vom ersten Gespräch bis zur Montage bei Ihnen zu Hause.",
+            "line2": "Ein detailliertes Angebot vor jedem Projekt, ohne Überraschungen.",
+            "link": "Mehr erfahren"
+        },
+        "proximite": {
+            "title": "Nähe",
+            "line1": "Ansässig in Nantes, arbeiten wir in Loire-Atlantique und Vendée (44/85).",
+            "line2": "Werkstatt geöffnet von Dienstag bis Samstag, Besuche nach Vereinbarung.",
+            "link": "Mehr erfahren"
+        }
+    },
+    "process": {
+        "title": "So läuft es ab",
+        "step1Title": "Terminanfrage",
+        "step1Desc": "Ein Anruf oder eine E-Mail genügt; wir antworten innerhalb von zwei Werktagen.",
+        "step2Title": "Besuch und Maße",
+        "step2Desc": "Wir kommen vor Ort, um Maße zu nehmen und Ihre Wünsche zu hören.",
+        "step3Title": "Detailliertes Angebot",
+        "step3Desc": "Sie erhalten ein klares, detailliertes Angebot, ohne Verpflichtung.",
+        "step4Title": "Fabrication und Montage",
+        "step4Desc": "Wir fertigen in unserer Werkstatt und montieren bei Ihnen zu Hause, termingerecht."
     }
 }

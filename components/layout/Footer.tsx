@@ -1,6 +1,6 @@
 "use client";
 import { Logo } from "@/components/ui";
-import { BRAND_ACCENT_FROM, CONSENT_REQUIRED, GITHUB_LINK_ENABLED, GITHUB_URL, NAV, SITE_NAME } from "@/constants/site";
+import { CONSENT_REQUIRED, GITHUB_LINK_ENABLED, GITHUB_URL, NAV, SITE_NAME } from "@/constants/site";
 import { useCookieConsent } from "@/hooks/use-consent";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
@@ -17,10 +17,6 @@ export function Footer() {
                 <div>
                     <Link href="/" className="brand">
                         <Logo size={26} />
-                        <span>
-                            {SITE_NAME.slice(0, BRAND_ACCENT_FROM)}
-                            <b>{SITE_NAME.slice(BRAND_ACCENT_FROM)}</b>
-                        </span>
                     </Link>
                     <p className="muted">{t("tagline")}</p>
                 </div>

@@ -1,13 +1,6 @@
 "use client";
 import { LanguageSwitcher, LimitBadge, Logo, ThemeToggle } from "@/components/ui";
-import {
-    BRAND_ACCENT_FROM,
-    GITHUB_LINK_ENABLED,
-    GITHUB_URL,
-    HEADER_NAV,
-    HEADER_NAV_ENABLED,
-    SITE_NAME,
-} from "@/constants/site";
+import { GITHUB_LINK_ENABLED, GITHUB_URL, HEADER_NAV, HEADER_NAV_ENABLED } from "@/constants/site";
 import { Link, usePathname } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 import { useTranslations } from "next-intl";
@@ -16,8 +9,8 @@ import { useState } from "react";
 // DOM order: burger (1st, on the left on mobile, display:none on desktop), brand, nav,
 // tools. The tools are pushed to the right by margin-left:auto (CSS), without an auto margin on
 // the brand, which would override the nav's flex:1 on desktop.
-// Optional chrome (constants/site.ts): HEADER_NAV_ENABLED (nav + burger), GITHUB_LINK_ENABLED,
-// BRAND_ACCENT_FROM; HEADER_NAV drops site entries declared `header: false`; and a brand tagline shown when messages define `nav.tagline` (+ `nav.taglineSub`).
+// Optional chrome (constants/site.ts): HEADER_NAV_ENABLED (nav + burger), GITHUB_LINK_ENABLED;
+// HEADER_NAV drops site entries declared `header: false`; and a brand tagline shown when messages define `nav.tagline` (+ `nav.taglineSub`).
 export function Header() {
     const t = useTranslations("nav");
     const pathname = usePathname();
@@ -44,12 +37,8 @@ export function Header() {
                     </button>
                 ) : null}
 
-                <Link href="/" className="brand" aria-label={SITE_NAME} onClick={close}>
+                <Link href="/" className="brand" onClick={close}>
                     <Logo size={30} />
-                    <span>
-                        {SITE_NAME.slice(0, BRAND_ACCENT_FROM)}
-                        <b>{SITE_NAME.slice(BRAND_ACCENT_FROM)}</b>
-                    </span>
                 </Link>
 
                 {tagline ? (

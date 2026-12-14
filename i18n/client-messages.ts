@@ -14,7 +14,9 @@ export const CLIENT_MESSAGES: readonly string[] = [
     "hero",
     "nav",
     "notFound",
+    "process",
     "seo",
     "showcase",
     "theme",
+    "valueProps",
 ];
