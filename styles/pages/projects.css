@@ -1,0 +1,55 @@
+/* ===== Projects listing (/projects) — category filter chips =====
+   Site-owned chip look for the <a> filter links rendered by app/[locale]/projects/page.tsx
+   (namespace `pages.projects`, anticipated by status.md phase 4/15). The chips are plain
+   links so filtering works with JS disabled (spec 02 §4 hard requirement); they mirror the
+   engine Chip look (components/ui/material/Chip.tsx: outlined pill, --accent-1 tint over
+   transparent, --text-1 text, weight 600, 13px) without pulling MUI into a server page.
+   The active state steps the tint/border up — the same way the engine ChoiceChips steps its
+   selected chip (there: background 0 → 24%, border → 70%; here: 16% → 32% / 42% → 80%). */
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 24px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 12px;
+    border: 1px solid color-mix(in oklab, var(--accent-1) 42%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--accent-1) 16%, transparent);
+    color: var(--text-1);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.chip:hover {
+    background: color-mix(in oklab, var(--accent-1) 26%, transparent);
+    border-color: color-mix(in oklab, var(--accent-1) 60%, transparent);
+}
+
+/* Active chip: same pill, stronger tint + border. `.chip.chip--active` ties `.chip:hover` on
+   specificity and wins on source order; the hover twin keeps the active chip from dimming when
+   hovered. The focus-visible guard preserves the pill: a11y.css forces border-radius: 4px on
+   every :focus-visible element, which would square the corners while a chip is focused. */
+.chip.chip--active {
+    background: color-mix(in oklab, var(--accent-1) 32%, transparent);
+    border-color: color-mix(in oklab, var(--accent-1) 80%, transparent);
+}
+
+.chip.chip--active:hover {
+    background: color-mix(in oklab, var(--accent-1) 42%, transparent);
+    border-color: color-mix(in oklab, var(--accent-1) 95%, transparent);
+}
+
+.chip:focus-visible {
+    border-radius: 999px;
+}
