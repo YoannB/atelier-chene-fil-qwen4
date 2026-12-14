@@ -20,6 +20,7 @@ type ActiveLocale = (typeof routing.locales)[number];
 export function LanguageSwitcher() {
     const locale = useLocale();
     const t = useTranslations("showcase");
+    const tc = useTranslations("common");
     const router = useRouter();
     const pathname = usePathname();
     const [open, setOpen] = useState(false);
@@ -82,16 +83,18 @@ export function LanguageSwitcher() {
             </button>
             {open && (
                 <ul id={menuId} className="lang__menu">
-                    {served.map((l) => (
+                    {LOCALES.map((l) => (
                         <li key={l.code}>
                             <button
                                 type="button"
+                                disabled={!l.active}
                                 aria-current={l.code === locale ? "true" : undefined}
                                 className={cn("lang__opt", l.code === locale && "is-active")}
                                 onClick={() => switchTo(l.code)}
                             >
                                 <span aria-hidden="true">{l.flag}</span>
                                 <span>{l.native}</span>
+                                {!l.active && <em className="lang__soon">{tc("soon")}</em>}
                             </button>
                         </li>
                     ))}

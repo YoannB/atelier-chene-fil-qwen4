@@ -191,7 +191,8 @@
         "newTab": "(nouvel onglet)",
         "skipToContent": "Aller au contenu",
         "notifications": "Notifications",
-        "demoNotice": "Site de démonstration — entreprise fictive"
+        "demoNotice": "Site de démonstration — entreprise fictive",
+        "soon": "Bientôt"
     },
     "pages": {
         "sitemap": {

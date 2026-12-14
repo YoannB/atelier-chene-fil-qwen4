@@ -59,3 +59,16 @@
 .lang__opt.is-active {
     color: var(--accent-2);
 }
+.lang__opt:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+.lang__opt:disabled:hover {
+    background: none;
+}
+.lang__soon {
+    margin-left: auto;
+    font-size: 0.75em;
+    font-style: normal;
+    color: var(--muted);
+}

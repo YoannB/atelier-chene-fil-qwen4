@@ -207,7 +207,8 @@
         "close": "Cerrar",
         "newTab": "(nueva pestaña)",
         "skipToContent": "Ir al contenido",
-        "notifications": "Notificaciones"
+        "notifications": "Notificaciones",
+        "soon": "Pronto"
     },
     "pages": {
         "sitemap": {
