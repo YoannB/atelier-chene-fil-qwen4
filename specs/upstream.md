@@ -162,3 +162,19 @@ Never fixed in this site: one entry per need, see the skill axons-site for the f
 - Engine file(s): package.json / package-lock.json (dependency chain: @storybook/nextjs-vite@10.6.6 → @storybook/react-vite@10.6.6 → @joshwooding/vite-plugin-react-docgen-typescript@0.7.0 → glob@13.0.7 → nested minimatch)
 - Need: `npm audit` at the DoD gate (2026-12-14, étape 7) reports exactly 2 moderate vulnerabilities, both transitive via the Storybook Vite plugin chain: `glob` <=14.0.5 (advisories GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g) and `minimatch` 7.0.0-11.0.7 (advisories GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4). Axons upstream shares the same dependency tree, so the same findings apply there; upstream should resolve them (npm audit fix, or targeted overrides/resolutions) so derived sites inherit a clean audit.
 - Workaround in the site: none applied — the measurement is recorded here (DoD gate étape 7, 2026-12-14); `npm audit fix` is available but was deliberately NOT run (it would modify package-lock.json, which CI and Netlify consume via npm ci); human decision pending on whether to fix here or upstream.
+
+## Unit test locales.test.ts fails whenever a derived site sets NEXT_PUBLIC_LOCALES in CI
+
+- Date: 2026-12-14
+- Type: bug
+- Engine file(s): tests/unit/locales.test.ts (line 45: `expect(LOCALES).toEqual(SUPPORTED_LOCALES)`), i18n/locales.ts (line 31: the module-level `LOCALES` reads `process.env.NEXT_PUBLIC_LOCALES` at import time)
+- Need: tests/unit/locales.test.ts asserts the module-level `LOCALES` constant equals the full `SUPPORTED_LOCALES` set, which only holds when `NEXT_PUBLIC_LOCALES` is unset. Every derived site serving a subset of locales must set `NEXT_PUBLIC_LOCALES` in its CI (the engine i18n docs recommend exactly that), and then the engine's own unit test fails in that site's CI. Engine unit tests should be environment-independent: stub/restore the variable inside the test (`vi.stubEnv`), or test `resolveLocales` purely without asserting the module-level constant — the same class of fix as the `ARTICLES_ENABLED`/`CONSENT_REQUIRED` guards the engine already uses in its e2e specs.
+- Workaround in the site: fixed in place 2026-12-14 — the two locale variables (`NEXT_PUBLIC_LOCALES`, `NEXT_PUBLIC_DEFAULT_LOCALE`) moved from the job-level `env:` block to step-level `env:` blocks on the Build, both E2E and Storybook build steps; the Unit tests step deliberately sees no locale variables, matching local dev (Vitest does not load `.env.local` into `process.env`). The engine test should be made environment-independent so derived sites do not have to curate the workflow.
+
+## LanguageSwitcher cannot list non-served locales as disabled `soon` entries
+
+- Date: 2026-12-14
+- Type: enhancement
+- Engine file(s): components/ui/LanguageSwitcher.tsx, i18n/locales.ts (`SUPPORTED_LOCALES` vs the served subset), messages/*.json (the `soon` key)
+- Need: the engine v0.1.0 LanguageSwitcher listed every `SUPPORTED_LOCALE` with `disabled={!l.active}` and an `<em className="lang__soon">` label; v0.3.0 replaced that with a served-only list (`LOCALES.filter((l) => l.active)`) and removed the soon/disabled affordance. A derived site whose spec wants all supported locales visible (non-served ones shown disabled with a `soon` marker) cannot get that behaviour without editing engine files; the engine should make it an option (e.g. a site-config flag such as `showAllLocales`, or a documented toggle) rather than a hard removal, so derived sites can choose.
+- Workaround in the site: the site fork restored the v0.1.0 behaviour in place on 2026-12-14: the switcher maps every `LOCALES` entry with `disabled` + the `soon` label, the `soon` key was added to all six message catalogs, and the disabled-entry styles were added to styles/ui/language-switcher.css. The engine should offer the option so derived sites do not have to fork the component.
